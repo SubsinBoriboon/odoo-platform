@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         Inherit Manufacturing Order Form — Add Flow Control Fields
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <record id="view_mrp_production_form_flow" model="ir.ui.view">
+        <field name="name">mrp.production.form.flow</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[last()]" position="after">
+                <page string="Flow Control &amp; Timecycle" name="flow_control">
+                    <group>
+                        <group string="React Flow Integration">
+                            <field name="react_flow_node_id"/>
+                            <field name="external_timecycle_sync"/>
+                            <field name="external_flow_state"
+                                   widget="badge"
+                                   decoration-info="external_flow_state == 'idle'"
+                                   decoration-warning="external_flow_state in ('queued', 'paused')"
+                                   decoration-success="external_flow_state == 'completed'"
+                                   decoration-danger="external_flow_state == 'error'"
+                                   decoration-primary="external_flow_state == 'in_progress'"/>
+                        </group>
+                        <group string="Timecycle Data">
+                            <field name="external_timecycle_minutes"
+                                   invisible="not external_timecycle_sync"/>
+                        </group>
+                    </group>
+                    <group string="External Notes" invisible="not external_notes">
+                        <field name="external_notes" nolabel="1" colspan="4"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ─── MO Tree — Add Flow State column ──────────────────────── -->
+    <record id="view_mrp_production_tree_flow" model="ir.ui.view">
+        <field name="name">mrp.production.tree.flow</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="external_flow_state"
+                       optional="hide"
+                       widget="badge"
+                       decoration-info="external_flow_state == 'idle'"
+                       decoration-warning="external_flow_state in ('queued', 'paused')"
+                       decoration-success="external_flow_state == 'completed'"
+                       decoration-danger="external_flow_state == 'error'"
+                       decoration-primary="external_flow_state == 'in_progress'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         Inherit Routing/Operation Form — Add Flow Fields
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <record id="view_mrp_routing_workcenter_form_flow" model="ir.ui.view">
+        <field name="name">mrp.routing.workcenter.form.flow</field>
+        <field name="model">mrp.routing.workcenter</field>
+        <field name="inherit_id" ref="mrp.mrp_routing_workcenter_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='description']" position="before">
+                <group string="React Flow Integration">
+                    <field name="react_flow_node_id"/>
+                    <field name="external_timecycle_sync"/>
+                    <field name="external_timecycle_minutes"
+                           invisible="not external_timecycle_sync"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

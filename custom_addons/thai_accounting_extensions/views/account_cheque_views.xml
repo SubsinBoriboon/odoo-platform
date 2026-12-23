@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         Post-dated Cheque — Views
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- ─── Form View ────────────────────────────────────────────── -->
+    <record id="view_cheque_form" model="ir.ui.view">
+        <field name="name">account.cheque.form</field>
+        <field name="model">account.cheque</field>
+        <field name="arch" type="xml">
+            <form string="เช็ค (Cheque)">
+                <header>
+                    <button name="action_receive"
+                            string="รับเช็ค / ออกเช็ค (Receive/Issue)"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_clear"
+                            string="เคลียร์ (Clear)"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'holding'"/>
+                    <button name="action_bounce"
+                            string="เช็คคืน (Bounce)"
+                            type="object"
+                            class="btn-danger"
+                            invisible="state != 'holding'"/>
+                    <button name="action_cancel"
+                            string="ยกเลิก (Cancel)"
+                            type="object"
+                            invisible="state in ('cleared', 'cancelled')"/>
+                    <button name="action_reset_to_draft"
+                            string="กลับเป็นร่าง (Reset)"
+                            type="object"
+                            invisible="state not in ('cancelled', 'bounced')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,holding,cleared"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_journal_entry"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-book"
+                                invisible="not move_id">
+                            <field name="move_id" widget="statinfo"
+                                   string="Journal Entry"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="เลขที่เช็ค"/>
+                        <h1>
+                            <field name="name"
+                                   placeholder="เลขที่เช็ค..."
+                                   readonly="state != 'draft'"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="ข้อมูลเช็ค (Cheque Info)">
+                            <field name="cheque_type"
+                                   readonly="state != 'draft'"
+                                   widget="radio"/>
+                            <field name="bank_id"
+                                   readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="bank_account_id"
+                                   readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="partner_id"
+                                   readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="invoice_ids"
+                                   readonly="state in ('cleared', 'cancelled')"
+                                   widget="many2many_tags"
+                                   options="{'no_create': True}"
+                                   placeholder="เลือกใบแจ้งหนี้/ใบตั้งหนี้ที่จะตัดยอด (ไม่บังคับ)"/>
+                        </group>
+                        <group string="จำนวนเงินและวันที่ (Amount &amp; Dates)">
+                            <field name="amount"
+                                   readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="date_issue"
+                                   readonly="state != 'draft'"/>
+                            <field name="date_due"
+                                   readonly="state != 'draft'"/>
+                            <field name="journal_id"
+                                   readonly="state == 'cleared'"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group string="ภาษีหัก ณ ที่จ่าย" col="4"
+                           invisible="cheque_type != 'outbound'">
+                        <field name="wht_tax_id" string="อัตราภาษี"
+                               readonly="state == 'cleared'"
+                               options="{'no_create': True}"
+                               help="อัตราภาษีหัก ณ ที่จ่าย (WHT Rate)"/>
+                        <field name="wht_base_amount" string="ฐานภาษี"
+                               readonly="state == 'cleared'"
+                               help="ฐานภาษี — ยอดก่อน VAT (WHT Base)"/>
+                        <field name="wht_income_type" string="ประเภทเงินได้"
+                               readonly="state == 'cleared'"
+                               help="ประเภทเงินได้ (Income Type)"/>
+                        <field name="wht_amount" string="จำนวนภาษี"
+                               readonly="state == 'cleared'"
+                               help="จำนวนภาษีหัก ณ ที่จ่าย (WHT Amount)"/>
+                        <field name="wht_pnd_type" string="แบบยื่น"
+                               readonly="state == 'cleared'"
+                               help="แบบยื่น (PND Type)"/>
+                        <field name="wht_reference" string="เลขที่หนังสือรับรอง"
+                               readonly="state == 'cleared'"
+                               help="เลขที่หนังสือรับรอง (WHT Cert. No.)"/>
+                        <field name="wht_date" string="วันที่หนังสือรับรอง"
+                               readonly="state == 'cleared'"
+                               help="วันที่หนังสือรับรอง (WHT Cert. Date)"/>
+                    </group>
+                    <group>
+                        <field name="note"
+                               placeholder="หมายเหตุ..."
+                               colspan="4" nolabel="1"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="payment_id" invisible="1"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─── Tree View ────────────────────────────────────────────── -->
+    <record id="view_cheque_tree" model="ir.ui.view">
+        <field name="name">account.cheque.tree</field>
+        <field name="model">account.cheque</field>
+        <field name="arch" type="xml">
+            <tree string="ทะเบียนเช็ค (Cheque Register)"
+                  decoration-info="state == 'draft'"
+                  decoration-warning="state == 'holding'"
+                  decoration-success="state == 'cleared'"
+                  decoration-danger="state == 'bounced'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="cheque_type" widget="badge"/>
+                <field name="partner_id"/>
+                <field name="bank_id"/>
+                <field name="amount" sum="Total"/>
+                <field name="date_issue"/>
+                <field name="date_due"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'holding'"
+                       decoration-success="state == 'cleared'"
+                       decoration-danger="state == 'bounced'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ─── Search View ──────────────────────────────────────────── -->
+    <record id="view_cheque_search" model="ir.ui.view">
+        <field name="name">account.cheque.search</field>
+        <field name="model">account.cheque</field>
+        <field name="arch" type="xml">
+            <search string="ค้นหาเช็ค">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="bank_id"/>
+                <filter string="เช็ครับ" name="inbound"
+                        domain="[('cheque_type', '=', 'inbound')]"/>
+                <filter string="เช็คจ่าย" name="outbound"
+                        domain="[('cheque_type', '=', 'outbound')]"/>
+                <separator/>
+                <filter string="ร่าง" name="draft"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter string="ถือเช็ค" name="holding"
+                        domain="[('state', '=', 'holding')]"/>
+                <filter string="เคลียร์แล้ว" name="cleared"
+                        domain="[('state', '=', 'cleared')]"/>
+                <filter string="เช็คคืน" name="bounced"
+                        domain="[('state', '=', 'bounced')]"/>
+                <separator/>
+                <filter string="ครบกำหนดวันนี้" name="due_today"
+                        domain="[('date_due', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="เกินกำหนด" name="overdue"
+                        domain="[('date_due', '&lt;', context_today().strftime('%Y-%m-%d')),
+                                 ('state', '=', 'holding')]"/>
+                <group expand="0" string="จัดกลุ่มตาม">
+                    <filter string="สถานะ" name="group_state"
+                            context="{'group_by': 'state'}"/>
+                    <filter string="ประเภท" name="group_type"
+                            context="{'group_by': 'cheque_type'}"/>
+                    <filter string="ธนาคาร" name="group_bank"
+                            context="{'group_by': 'bank_id'}"/>
+                    <filter string="เดือนครบกำหนด" name="group_due"
+                            context="{'group_by': 'date_due:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ─── Actions ──────────────────────────────────────────────── -->
+    <record id="action_cheque_all" model="ir.actions.act_window">
+        <field name="name">ทะเบียนเช็ค (Cheque Register)</field>
+        <field name="res_model">account.cheque</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_cheque_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ลงทะเบียนเช็คใหม่
+            </p>
+        </field>
+    </record>
+
+    <record id="action_cheque_inbound" model="ir.actions.act_window">
+        <field name="name">เช็ครับ (Inbound Cheques)</field>
+        <field name="res_model">account.cheque</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('cheque_type', '=', 'inbound')]</field>
+        <field name="context">{'default_cheque_type': 'inbound'}</field>
+        <field name="search_view_id" ref="view_cheque_search"/>
+    </record>
+
+    <record id="action_cheque_outbound" model="ir.actions.act_window">
+        <field name="name">เช็คจ่าย (Outbound Cheques)</field>
+        <field name="res_model">account.cheque</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('cheque_type', '=', 'outbound')]</field>
+        <field name="context">{'default_cheque_type': 'outbound'}</field>
+        <field name="search_view_id" ref="view_cheque_search"/>
+    </record>
+
+</odoo>

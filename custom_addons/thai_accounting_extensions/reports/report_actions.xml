@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         Report Actions — Register QWeb PDF reports
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- WHT Certificate (50 ทวิ) -->
+    <record id="action_report_wht_certificate" model="ir.actions.report">
+        <field name="name">หนังสือรับรองการหัก ณ ที่จ่าย (50 ทวิ)</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">thai_accounting_extensions.report_wht_certificate</field>
+        <field name="report_file">thai_accounting_extensions.report_wht_certificate</field>
+        <field name="print_report_name">'WHT_Certificate_%s' % (object.wht_reference or object.name)</field>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- WHT Certificate (50 ทวิ) — สำหรับเช็คที่มีการหัก ณ ที่จ่าย -->
+    <record id="action_report_wht_certificate_cheque" model="ir.actions.report">
+        <field name="name">หนังสือรับรองการหัก ณ ที่จ่าย (50 ทวิ)</field>
+        <field name="model">account.cheque</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">thai_accounting_extensions.report_wht_certificate</field>
+        <field name="report_file">thai_accounting_extensions.report_wht_certificate</field>
+        <field name="print_report_name">'WHT_Certificate_%s' % (object.wht_reference or object.name)</field>
+        <field name="binding_model_id" ref="model_account_cheque"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Billing Note (ใบวางบิล) -->
+    <record id="action_report_billing_note" model="ir.actions.report">
+        <field name="name">ใบวางบิล (Billing Note)</field>
+        <field name="model">account.billing.note</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">thai_accounting_extensions.report_billing_note</field>
+        <field name="report_file">thai_accounting_extensions.report_billing_note</field>
+        <field name="print_report_name">'Billing_Note_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_account_billing_note"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

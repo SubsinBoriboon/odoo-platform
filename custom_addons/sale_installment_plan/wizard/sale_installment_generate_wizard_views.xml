@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sale_installment_generate_wizard_form" model="ir.ui.view">
+        <field name="name">sale.installment.generate.wizard.form</field>
+        <field name="model">sale.installment.generate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="สร้างแผนแบ่งงวดอัตโนมัติ">
+                <field name="order_id" invisible="1"/>
+                <group>
+                    <field name="installment_count"/>
+                    <field name="first_due_date"/>
+                    <field name="interval_days"/>
+                </group>
+                <p class="text-muted">
+                    ระบบจะแบ่ง % เท่าๆ กันทุกงวดโดยอัตโนมัติ (รวมได้ 100% พอดี)
+                    แก้ไข % หรือวันครบกำหนดเป็นรายงวดได้อีกครั้งหลังสร้างแล้ว
+                </p>
+                <footer>
+                    <button name="action_generate" type="object" string="สร้างแผนงวด" class="btn-primary"/>
+                    <button string="ยกเลิก" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sale_installment_generate_wizard" model="ir.actions.act_window">
+        <field name="name">สร้างแผนแบ่งงวดอัตโนมัติ</field>
+        <field name="res_model">sale.installment.generate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP One-Page Summary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--navy:#1b1b3a;--purple:#714b67;--muted:#6b6b85;--line:#e4e2ee;--bg:#f6f5fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Prompt',sans-serif;background:#2b2b3d;padding:24px 0;color:#24243e}
+.slide-page{width:1280px;height:720px;margin:0 auto;background:#fff;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.top{background:linear-gradient(135deg,#1b1b3a,#3b2a5e 60%,#714b67);color:#fff;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;flex:none}
+.top h1{font-size:28px;font-weight:700;line-height:1.25}
+.top p{font-size:14px;font-weight:300;opacity:.8;margin-top:2px}
+.top .badge{font-size:12px;letter-spacing:2px;color:#9fe6e4;font-weight:600}
+.main{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:16px 28px 8px;min-height:0}
+.col{border:1.5px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.col .hd{display:flex;align-items:center;gap:10px}
+.col .hd i{width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.col .hd small{display:block;font-size:10px;font-weight:600;letter-spacing:1px;color:var(--c)}
+.col .hd h2{font-size:15px;font-weight:600;line-height:1.2;color:var(--navy)}
+.flowline{font-size:11px;font-weight:600;color:var(--c);background:var(--bg);border-radius:8px;padding:5px 8px;line-height:1.5}
+.flowline em{font-style:normal;color:var(--muted);margin:0 2px}
+.col ul{list-style:none;font-size:11.5px;line-height:1.4;font-weight:300;color:#3d3d55;display:flex;flex-direction:column;gap:5px}
+.col li{padding-left:14px;position:relative}
+.col li::before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;font-size:8px;color:var(--c);position:absolute;left:0;top:4px}
+.col li b{font-weight:500;color:var(--navy)}
+.bar{margin:0 28px 10px;background:linear-gradient(90deg,#f1ecf7,#e8f6f6);border-radius:10px;padding:9px 18px;display:flex;align-items:center;gap:0;font-size:12.5px;font-weight:500;color:var(--navy);flex:none}
+.bar span{flex:1;text-align:center}
+.bar i.fa-arrow-right{color:var(--muted);font-size:11px;flex:none}
+.bar span i{color:#00a09d;margin-right:6px}
+.ft{height:30px;padding:0 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);flex:none}
+@media print{body{background:none;padding:0}.slide-page{box-shadow:none}@page{size:1280px 720px;margin:0}}
+</style>
+</head>
+<body>
+<section class="slide-page">
+  <div class="top">
+    <div><div class="badge">EXECUTIVE SUMMARY</div><h1 contenteditable="true">ระบบ ERP แบบบูรณาการ — สรุปฟีเจอร์ทั้งหมดในหน้าเดียว</h1><p>จัดซื้อ · ขาย · คลังสินค้า · บัญชีและการเงิน · รายงานและเอกสาร</p></div>
+    <i class="fa-solid fa-diagram-project" style="font-size:44px;opacity:.85"></i>
+  </div>
+
+  <div class="main">
+    <div class="col" style="--c:#714b67">
+      <div class="hd"><i class="fa-solid fa-cart-shopping"></i><div><small>1.1</small><h2>ระบบงานจัดซื้อ</h2></div></div>
+      <div class="flowline">PR<em>›</em>PO<em>›</em>RR+AP<em>›</em>คืน/CN<em>›</em>จ่าย</div>
+      <ul>
+        <li><b>PR</b> สร้างได้โดยไม่ต้องระบุผู้ขาย</li>
+        <li><b>PO</b> สร้างจาก PR อัตโนมัติ หรือสร้างใหม่ เชื่อมสินค้ารอรับ</li>
+        <li><b>รับสินค้า (RR)</b> เข้าคลัง พร้อมตั้งหนี้ (AP) อัตโนมัติ</li>
+        <li><b>ส่งคืน / ใบลดหนี้</b> ให้ผู้จำหน่าย</li>
+        <li><b>จ่ายชำระ</b> เงินสด โอน เช็คจ่าย + หัก ณ ที่จ่าย + ภาษีซื้อ</li>
+        <li><b>มัดจำ</b> อ้างอิงได้มากกว่า 1 ใบต่อคำสั่งซื้อ</li>
+      </ul>
+    </div>
+
+    <div class="col" style="--c:#00807e">
+      <div class="hd"><i class="fa-solid fa-handshake"></i><div><small>1.2</small><h2>ระบบงานขาย</h2></div></div>
+      <div class="flowline">QT<em>›</em>SO<em>›</em>ส่งของ<em>›</em>Invoice<em>›</em>รับเงิน</div>
+      <ul>
+        <li><b>ใบเสนอราคา → SO</b> แปลงเป็นใบสั่งขาย</li>
+        <li><b>ใบส่งสินค้าชั่วคราว / ใบเบิก</b> ใช้แบบฟอร์มอ้างอิงจาก SO</li>
+        <li><b>ใบกำกับภาษี / Invoice</b> ออกพร้อมภาษีขายจากการส่งมอบ</li>
+        <li><b>รับคืน / ใบลดหนี้</b> จากลูกค้า</li>
+        <li><b>รับชำระ</b> เงินสด โอน เช็ครับ</li>
+        <li><b>มัดจำ</b> อ้างอิงได้มากกว่า 1 ใบต่อการขาย</li>
+      </ul>
+    </div>
+
+    <div class="col" style="--c:#3a7bd5">
+      <div class="hd"><i class="fa-solid fa-warehouse"></i><div><small>1.3</small><h2>สินค้าคงคลัง</h2></div></div>
+      <div class="flowline">Inbound<em>·</em>Outbound<em>·</em>Transfer<em>·</em>Adjust</div>
+      <ul>
+        <li><b>คลังพื้นฐาน</b> รับเข้า จ่ายออก โอนย้าย และใบปรับปรุงจากการตรวจนับ</li>
+        <li><b>สินค้าชุด (Bundling)</b> 1 Code ผูกกับสินค้าย่อยหลาย Code (BOM)</li>
+        <li><b>รายงานค้างจองสินค้าชุด</b> เจาะดูสถานะการจองของสินค้าย่อยแต่ละตัว</li>
+      </ul>
+    </div>
+
+    <div class="col" style="--c:#c77a14">
+      <div class="hd"><i class="fa-solid fa-scale-balanced"></i><div><small>1.4</small><h2>บัญชีและการเงิน</h2></div></div>
+      <div class="flowline">COA<em>›</em>Journal<em>›</em>งบการเงิน</div>
+      <ul>
+        <li><b>โครงสร้างบัญชี</b> ผังบัญชีและสมุดรายวันมาตรฐาน</li>
+        <li><b>Bank Reconciliation</b> กระทบยอดบัญชีเงินฝากธนาคาร</li>
+        <li><b>Multi-Currency</b> แปลงค่าเงินซื้อ-ขายต่างประเทศ พร้อมบันทึกกำไร/ขาดทุนจากอัตราแลกเปลี่ยน</li>
+        <li><b>งบการเงิน</b> งบทดลอง งบกำไรขาดทุน งบดุล รายงานภาษี และ GL</li>
+      </ul>
+    </div>
+
+    <div class="col" style="--c:#b8384d">
+      <div class="hd"><i class="fa-solid fa-chart-line"></i><div><small>1.5</small><h2>รายงานและเอกสาร</h2></div></div>
+      <div class="flowline">Report<em>·</em>Attachment</div>
+      <ul>
+        <li><b>รายงานเชิงวิเคราะห์</b> ค้างรับ (PO), ค้างส่ง (SO), ซื้อ, ขาย</li>
+        <li><b>Stock Movement</b> รายงานสินค้าเคลื่อนไหว</li>
+        <li><b>แนบเอกสาร</b> อัปโหลด PDF / รูปภาพ ในทุกเอกสาร (PR, PO, SO, Invoice) เพื่อสืบค้นสะดวก</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bar">
+    <span><i class="fa-solid fa-cart-shopping"></i>จัดซื้อ</span><i class="fa-solid fa-arrow-right"></i>
+    <span><i class="fa-solid fa-warehouse"></i>คลังสินค้า</span><i class="fa-solid fa-arrow-right"></i>
+    <span><i class="fa-solid fa-handshake"></i>ขาย</span><i class="fa-solid fa-arrow-right"></i>
+    <span><i class="fa-solid fa-scale-balanced"></i>บัญชี (ตั้งหนี้/ภาษี/FX)</span><i class="fa-solid fa-arrow-right"></i>
+    <span><i class="fa-solid fa-chart-line"></i>รายงาน & งบการเงิน</span>
+  </div>
+  <div class="ft"><span><b style="color:#714b67">ERP</b> Executive Summary</span><span>1 / 1</span></div>
+</section>
+</body>
+</html>

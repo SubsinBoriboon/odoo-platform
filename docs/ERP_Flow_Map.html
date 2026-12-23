@@ -1,0 +1,566 @@
+<meta charset="utf-8">
+<title>ผังงานเอกสาร ERP — Odoo 17</title>
+<style>
+  :root{
+    --paper:#F3F5F7; --panel:#FFFFFF; --panel-2:#FAFBFC;
+    --ink:#101C26; --body:#2C3E4C; --muted:#61758499;
+    --muted-solid:#617584; --rule:#D3DCE3; --rule-soft:#E4EAEF;
+    --accent:#0F5C8C; --accent-soft:#0F5C8C14;
+    --ok:#1E7A4D; --ok-rail:#1E7A4D5C; --warn:#B26A00; --crit:#B3261E; --gap:#8894A0;
+    --ok-bg:#1E7A4D14; --warn-bg:#B26A0014; --crit-bg:#B3261E14; --gap-bg:#8894A014;
+    --star:#8A5A00;
+    --shadow:0 1px 2px #101C260A, 0 8px 24px -12px #101C2618;
+    --th:"Sukhumvit Set","Noto Sans Thai","Thonburi","Leelawadee UI",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:ui-monospace,"SF Mono","SFMono-Regular",Menlo,"DejaVu Sans Mono",monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0C1319; --panel:#131E27; --panel-2:#16222C;
+      --ink:#E3EBF1; --body:#B6C6D2; --muted:#8399A899;
+      --muted-solid:#8399A8; --rule:#26353F; --rule-soft:#1E2C36;
+      --accent:#5FADE0; --accent-soft:#5FADE01F;
+      --ok:#4FBF87; --warn:#E4A34D; --crit:#F08A82; --gap:#7A8B98;
+      --ok-bg:#4FBF871F; --warn-bg:#E4A34D1F; --crit-bg:#F08A821F; --gap-bg:#7A8B981F;
+      --star:#DCA94A;
+      --shadow:0 1px 2px #0006, 0 8px 24px -12px #0009;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0C1319; --panel:#131E27; --panel-2:#16222C;
+    --ink:#E3EBF1; --body:#B6C6D2; --muted:#8399A899;
+    --muted-solid:#8399A8; --rule:#26353F; --rule-soft:#1E2C36;
+    --accent:#5FADE0; --accent-soft:#5FADE01F;
+    --ok:#4FBF87; --warn:#E4A34D; --crit:#F08A82; --gap:#7A8B98;
+    --ok-bg:#4FBF871F; --warn-bg:#E4A34D1F; --crit-bg:#F08A821F; --gap-bg:#7A8B981F;
+    --star:#DCA94A;
+    --shadow:0 1px 2px #0006, 0 8px 24px -12px #0009;
+  }
+  :root[data-theme="light"]{
+    --paper:#F3F5F7; --panel:#FFFFFF; --panel-2:#FAFBFC;
+    --ink:#101C26; --body:#2C3E4C; --muted:#61758499;
+    --muted-solid:#617584; --rule:#D3DCE3; --rule-soft:#E4EAEF;
+    --accent:#0F5C8C; --accent-soft:#0F5C8C14;
+    --ok:#1E7A4D; --warn:#B26A00; --crit:#B3261E; --gap:#8894A0;
+    --ok-bg:#1E7A4D14; --warn-bg:#B26A0014; --crit-bg:#B3261E14; --gap-bg:#8894A014;
+    --star:#8A5A00;
+    --shadow:0 1px 2px #101C260A, 0 8px 24px -12px #101C2618;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--body);
+    font-family:var(--th); font-size:15px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1400px; margin:0 auto; padding:40px 28px 72px}
+
+  /* ── Masthead ─────────────────────────────── */
+  .masthead{
+    border-top:2px solid var(--ink);
+    padding-top:18px; margin-bottom:28px;
+    display:flex; flex-wrap:wrap; gap:20px 32px; align-items:flex-end;
+    justify-content:space-between;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 8px;
+  }
+  h1{
+    font-size:clamp(26px,3.4vw,38px); line-height:1.2; margin:0;
+    color:var(--ink); font-weight:700; letter-spacing:-.01em; text-wrap:balance;
+  }
+  .sub{margin:8px 0 0; color:var(--muted-solid); font-size:14.5px; max-width:52ch}
+  .stamp{
+    font-family:var(--mono); font-size:11.5px; line-height:1.8;
+    color:var(--muted-solid); text-align:right; white-space:nowrap;
+  }
+  .stamp b{color:var(--ink); font-weight:600}
+
+  /* ── Stat band ────────────────────────────── */
+  .stats{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(112px,1fr));
+    gap:1px; background:var(--rule-soft); border:1px solid var(--rule-soft);
+    border-radius:8px; overflow:hidden; margin-bottom:14px;
+  }
+  .stat{background:var(--panel); padding:13px 15px}
+  .stat .n{
+    font-family:var(--mono); font-variant-numeric:tabular-nums;
+    font-size:23px; font-weight:600; color:var(--ink); line-height:1.15;
+  }
+  .stat .n.zero{color:var(--gap)}
+  .stat .l{font-size:12px; color:var(--muted-solid); margin-top:3px}
+
+  /* ── Legend ───────────────────────────────── */
+  .legend{
+    display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center;
+    padding:12px 16px; background:var(--panel); border:1px solid var(--rule-soft);
+    border-radius:8px; margin-bottom:26px; font-size:13px;
+  }
+  .lg{display:flex; align-items:center; gap:7px; color:var(--muted-solid)}
+  .lg b{color:var(--body); font-weight:600}
+
+  .dot{
+    width:9px; height:9px; border-radius:50%; flex:none; display:inline-block;
+    box-shadow:0 0 0 3px var(--dot-halo,transparent);
+  }
+  .s-ok   .dot{background:var(--ok);   --dot-halo:var(--ok-bg)}
+  .s-warn .dot{background:var(--warn); --dot-halo:var(--warn-bg)}
+  .s-crit .dot{background:var(--crit); --dot-halo:var(--crit-bg)}
+  .s-gap  .dot{background:transparent; border:1.5px dashed var(--gap)}
+
+  /* ── Columns ──────────────────────────────── */
+  .cols{
+    display:grid; gap:20px;
+    grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+    align-items:start;
+  }
+  .col{display:flex; flex-direction:column; gap:20px}
+
+  .card{
+    background:var(--panel); border:1px solid var(--rule-soft);
+    border-radius:10px; box-shadow:var(--shadow); overflow:hidden;
+    break-inside:avoid;
+  }
+  .card > h2{
+    margin:0; padding:13px 18px;
+    font-size:14px; font-weight:700; color:var(--ink);
+    background:var(--panel-2); border-bottom:1px solid var(--rule-soft);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .card > h2 .tag{
+    font-family:var(--mono); font-size:10.5px; font-weight:500;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--accent);
+  }
+  .card-body{padding:14px 18px 18px}
+
+  /* ── Flow spine ───────────────────────────── */
+  .flow{list-style:none; margin:0; padding:0}
+  .step{position:relative; padding-left:20px}
+  .step::before{ /* vertical spine */
+    content:""; position:absolute; left:3.5px; top:0; bottom:0;
+    border-left:1px solid var(--rule);
+  }
+  .step:last-child::before{bottom:auto; height:14px}
+  .step::after{ /* arrow node on spine */
+    content:""; position:absolute; left:0; top:10px;
+    width:8px; height:8px; border-radius:50%;
+    background:var(--panel); border:1.5px solid var(--accent);
+  }
+  .step.phase::after{
+    border-radius:2px; background:var(--accent); border-color:var(--accent);
+  }
+
+  .row{
+    display:flex; align-items:baseline; gap:9px;
+    padding:5px 0 5px 2px; position:relative;
+  }
+  .row .label{color:var(--ink); font-weight:600; font-size:14.5px}
+  .step.phase > .row .label{
+    color:var(--accent); font-size:12px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase; font-family:var(--mono);
+  }
+  .model{
+    font-family:var(--mono); font-size:11.5px; color:var(--muted-solid);
+    margin-left:auto; text-align:right; white-space:nowrap;
+  }
+  .note{
+    font-size:12.5px; color:var(--muted-solid); padding:0 0 6px 2px;
+    line-height:1.5;
+  }
+  .note.dr{font-family:var(--mono); font-size:11px; color:var(--accent); opacity:.85}
+
+  /* ── Branch (tree) ────────────────────────── */
+  .branch{
+    list-style:none; margin:2px 0 10px; padding:0 0 0 14px;
+    position:relative;
+  }
+  .branch::before{
+    content:""; position:absolute; left:0; top:0; bottom:0;
+    border-left:1px solid var(--rule);
+  }
+  .branch > li{position:relative; padding-left:16px}
+  .branch > li::before{
+    content:""; position:absolute; left:0; top:14px;
+    width:12px; border-top:1px solid var(--rule);
+  }
+  .branch > li:last-child::after{
+    content:""; position:absolute; left:-1px; top:15px; bottom:0;
+    border-left:2px solid var(--panel);
+  }
+  .branch .row{padding:3px 0}
+  .branch .label{font-weight:500; font-size:13.5px; color:var(--body)}
+
+  /* status stripe on branch rows */
+  .item{border-left:2px solid transparent; margin-left:-2px; padding-left:6px}
+  .item.s-ok{border-left-color:var(--ok); opacity:.92}
+  .item.s-warn{border-left-color:var(--warn); background:var(--warn-bg)}
+  .item.s-crit{border-left-color:var(--crit); background:var(--crit-bg)}
+  .item.s-gap{border-left-color:var(--gap); background:var(--gap-bg)}
+  .item.s-warn .label,.item.s-crit .label{color:var(--ink)}
+  .item.s-gap .label{color:var(--muted-solid); text-decoration:line-through; text-decoration-color:var(--rule)}
+
+  /* side branch (→ credit note) */
+  .side{
+    display:flex; align-items:center; gap:8px; margin:6px 0 6px 2px;
+    font-size:13.5px; color:var(--body);
+  }
+  .side .arrow{
+    flex:none; width:34px; height:1px; background:var(--rule); position:relative;
+  }
+  .side .arrow::after{
+    content:""; position:absolute; right:-1px; top:-3px;
+    border-left:5px solid var(--rule); border-top:3.5px solid transparent;
+    border-bottom:3.5px solid transparent;
+  }
+
+  .star{color:var(--star); font-size:11px; font-weight:700}
+
+  /* ── Gaps section ─────────────────────────── */
+  .gaps{margin-top:34px}
+  .gaps h2{
+    font-size:19px; color:var(--ink); margin:0 0 4px;
+    border-top:2px solid var(--ink); padding-top:16px;
+  }
+  .gaps .sub{margin-bottom:18px}
+  .gapgrid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .gapcard{
+    background:var(--panel); border:1px solid var(--rule-soft);
+    border-top:3px solid var(--bar,var(--rule)); border-radius:9px;
+    padding:16px 18px; box-shadow:var(--shadow); break-inside:avoid;
+  }
+  .gapcard.crit{--bar:var(--crit)}
+  .gapcard.warn{--bar:var(--warn)}
+  .gapcard.gap{--bar:var(--gap)}
+  .gapcard h3{
+    margin:0 0 3px; font-size:14.5px; color:var(--ink);
+    display:flex; align-items:center; gap:8px;
+  }
+  .gapcard .cnt{
+    font-family:var(--mono); font-size:11px; color:var(--muted-solid);
+    margin-left:auto; font-variant-numeric:tabular-nums;
+  }
+  .gapcard > p{margin:0 0 12px; font-size:12.5px; color:var(--muted-solid)}
+  .gapcard ol{margin:0; padding-left:0; list-style:none; counter-reset:g}
+  .gapcard li{
+    counter-increment:g; position:relative; padding:9px 0 9px 30px;
+    border-top:1px solid var(--rule-soft); font-size:13.5px;
+  }
+  .gapcard li:first-child{border-top:0}
+  .gapcard li::before{
+    content:counter(g); position:absolute; left:0; top:9px;
+    font-family:var(--mono); font-size:10.5px; font-weight:600;
+    width:19px; height:19px; border-radius:50%; display:grid; place-items:center;
+    background:var(--bar); color:var(--panel);
+  }
+  .gapcard .t{display:block; color:var(--ink); font-weight:600; margin-bottom:1px}
+  .gapcard .d{display:block; color:var(--muted-solid); font-size:12.5px; line-height:1.55}
+  .gapcard code{
+    font-family:var(--mono); font-size:11.5px; color:var(--accent);
+    background:var(--accent-soft); padding:1px 5px; border-radius:3px;
+  }
+
+  footer{
+    margin-top:36px; padding-top:16px; border-top:1px solid var(--rule);
+    font-size:12.5px; color:var(--muted-solid); line-height:1.7;
+  }
+  footer code{font-family:var(--mono); font-size:11.5px; color:var(--accent)}
+
+  @media (max-width:640px){
+    .wrap{padding:26px 16px 48px}
+    .stamp{text-align:left}
+    .model{margin-left:0; flex-basis:100%; text-align:left}
+    .row{flex-wrap:wrap; gap:2px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .card,.gapcard{box-shadow:none}
+    .cols{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">Odoo 17 Community · Thai Localization</p>
+      <h1>ผังงานเอกสารระบบ ERP</h1>
+      <p class="sub">ผังการไหลของเอกสารทั้งระบบ พร้อมสถานะการติดตั้งจริง ตรวจสอบจากฐานข้อมูล <code style="font-family:var(--mono);font-size:12px">odoo</code> โดยตรง</p>
+    </div>
+    <div class="stamp">
+      ตรวจสอบเมื่อ <b>11 ส.ค. 2569</b><br>
+      ฐานข้อมูล <b>odoo</b> · PostgreSQL 16<br>
+      โมดูลติดตั้งแล้ว <b>91</b> รายการ
+    </div>
+  </header>
+
+  <section class="stats" aria-label="ข้อมูลในระบบปัจจุบัน">
+    <div class="stat"><div class="n">2</div><div class="l">บริษัท</div></div>
+    <div class="stat"><div class="n">76</div><div class="l">ผังบัญชี</div></div>
+    <div class="stat"><div class="n">48</div><div class="l">รายการบัญชี</div></div>
+    <div class="stat"><div class="n">20</div><div class="l">ใบสั่งขาย</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">ใบสั่งซื้อ</div></div>
+    <div class="stat"><div class="n">29</div><div class="l">สินค้า</div></div>
+    <div class="stat"><div class="n zero">0</div><div class="l">ทะเบียนเช็ค</div></div>
+    <div class="stat"><div class="n zero">0</div><div class="l">ใบวางบิล</div></div>
+    <div class="stat"><div class="n zero">0</div><div class="l">สินทรัพย์</div></div>
+  </section>
+
+  <div class="legend">
+    <span class="lg s-ok"><i class="dot"></i><b>พร้อมใช้งาน</b></span>
+    <span class="lg s-warn"><i class="dot"></i><b>ใช้ได้ แต่มีข้อจำกัด</b></span>
+    <span class="lg s-crit"><i class="dot"></i><b>ต้องแก้ก่อนใช้จริง</b></span>
+    <span class="lg s-gap"><i class="dot"></i><b>ยังไม่ได้ติดตั้ง</b></span>
+    <span class="lg"><span class="star">★</span> พัฒนาเอง</span>
+  </div>
+
+  <div class="cols">
+
+    <!-- ═══════════ งานซื้อ ═══════════ -->
+    <div class="col">
+      <section class="card">
+        <h2>งานซื้อ <span class="tag">Purchase → AP</span></h2>
+        <div class="card-body">
+          <ul class="flow">
+            <li class="step">
+              <div class="row item s-gap"><span class="label">ใบขอซื้อ (PR)</span><span class="model">purchase_requisition</span></div>
+              <div class="note">โมดูลมีให้ใช้ แต่ยังไม่ได้เปิดใช้งาน</div>
+            </li>
+            <li class="step">
+              <div class="row item s-ok"><span class="label">ใบสั่งซื้อ (PO)</span><span class="model">purchase.order</span></div>
+            </li>
+            <li class="step">
+              <div class="row item s-ok"><span class="label">ใบรับสินค้า (RR)</span><span class="model">stock.picking</span></div>
+              <div class="note">รับของเข้าคลัง — แยกจากการตั้งหนี้</div>
+            </li>
+            <li class="step phase">
+              <div class="row"><span class="label">งานบัญชี</span></div>
+            </li>
+            <li class="step">
+              <div class="row item s-ok"><span class="label">ใบตั้งหนี้</span><span class="model">account.move · in_invoice</span></div>
+              <div class="note dr">Dr ค่าใช้จ่าย + ภาษีซื้อ / Cr เจ้าหนี้</div>
+              <div class="side"><span class="arrow"></span><span>ส่งคืนสินค้า / ใบลดหนี้</span><span class="model">in_refund</span></div>
+            </li>
+            <li class="step">
+              <div class="row item s-ok"><span class="label">ใบจ่ายชำระ</span><span class="model">account.payment</span></div>
+              <div class="note dr">Dr เจ้าหนี้ / Cr ธนาคาร</div>
+              <ul class="branch">
+                <li><div class="row item s-warn"><span class="label">เช็คจ่าย</span><span class="model">account.cheque <span class="star">★</span></span></div></li>
+                <li><div class="row item s-ok"><span class="label">เงินสด</span><span class="model">journal · cash</span></div></li>
+                <li><div class="row item s-ok"><span class="label">โอนเงิน</span><span class="model">journal · bank</span></div></li>
+                <li><div class="row item s-ok"><span class="label">ภาษีซื้อ</span><span class="model">account.tax</span></div></li>
+                <li>
+                  <div class="row item s-crit"><span class="label">หัก ณ ที่จ่าย</span><span class="model">wht_amount <span class="star">★</span></span></div>
+                  <div class="note">กรอกได้ · พิมพ์ 50 ทวิ ได้ · <b>แต่ไม่ลงบัญชีให้</b></div>
+                </li>
+              </ul>
+            </li>
+            <li class="step">
+              <div class="row item s-ok"><span class="label">ปิดหนี้</span><span class="model">full_reconcile_id</span></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══════════ งานขาย ═══════════ -->
+    <div class="col">
+      <section class="card">
+        <h2>งานขาย <span class="tag">Sales → AR</span></h2>
+        <div class="card-body">
+          <ul class="flow">
+            <li class="step">
+              <div class="row item s-ok"><span class="label">ใบเสนอราคา (QT)</span><span class="model">sale.order · draft</span></div>
+            </li>
+            <li class="step">
+              <div class="row item s-ok"><span class="label">ใบสั่งขาย (SO)</span><span class="model">sale.order · sale</span></div>
+              <ul class="branch">
+                <li><div class="row item s-ok"><span class="label">ใบเบิกสินค้า</span><span class="model">stock.picking</span></div></li>
+                <li><div class="row item s-ok"><span class="label">ใบส่งสินค้า</span><span class="model">Delivery Slip</span></div></li>
+              </ul>
+            </li>
+            <li class="step phase">
+              <div class="row"><span class="label">งานบัญชี</span></div>
+            </li>
+            <li class="step">
+              <div class="row item s-ok"><span class="label">ใบกำกับภาษี (IV)</span><span class="model">account.move · out_invoice</span></div>
+              <div class="note dr">Dr ลูกหนี้ / Cr รายได้ + ภาษีขาย</div>
+              <ul class="branch">
+                <li><div class="row item s-ok"><span class="label">ภาษีขาย</span><span class="model">account.tax</span></div></li>
+                <li><div class="row item s-ok"><span class="label">ใบแจ้งหนี้</span><span class="model">QWeb Report</span></div></li>
+                <li><div class="row item s-ok"><span class="label">ใบวางบิล</span><span class="model">account.billing.note <span class="star">★</span></span></div></li>
+                <li>
+                  <div class="row item s-crit"><span class="label">ภาษีขายรอเรียกเก็บ</span><span class="model">—</span></div>
+                  <div class="note">ค่าบริการควรรับรู้ภาษีเมื่อรับเงิน · <b>ยังไม่รองรับ</b></div>
+                </li>
+              </ul>
+              <div class="side"><span class="arrow"></span><span>รับคืนสินค้า / ใบลดหนี้</span><span class="model">out_refund</span></div>
+            </li>
+            <li class="step">
+              <div class="row item s-ok"><span class="label">ใบรับชำระ</span><span class="model">account.payment</span></div>
+              <div class="note dr">Dr ธนาคาร / Cr ลูกหนี้</div>
+              <ul class="branch">
+                <li><div class="row item s-warn"><span class="label">เช็ครับ</span><span class="model">account.cheque <span class="star">★</span></span></div></li>
+                <li><div class="row item s-ok"><span class="label">เงินสด</span><span class="model">journal · cash</span></div></li>
+                <li><div class="row item s-ok"><span class="label">โอนเงิน</span><span class="model">journal · bank</span></div></li>
+              </ul>
+            </li>
+            <li class="step">
+              <div class="row item s-ok"><span class="label">ปิดหนี้</span><span class="model">full_reconcile_id</span></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══════════ สินค้า / บัญชี / รายงาน ═══════════ -->
+    <div class="col">
+
+      <section class="card">
+        <h2>สินค้า <span class="tag">Inventory</span></h2>
+        <div class="card-body">
+          <ul class="branch" style="padding-left:2px">
+            <li><div class="row item s-ok"><span class="label">รับสินค้าเข้า</span><span class="model">picking · incoming</span></div></li>
+            <li><div class="row item s-ok"><span class="label">จ่ายสินค้าออก</span><span class="model">picking · outgoing</span></div></li>
+            <li><div class="row item s-ok"><span class="label">โอนย้ายสินค้า</span><span class="model">picking · internal</span></div></li>
+            <li><div class="row item s-ok"><span class="label">ใบปรับปรุงสินค้า</span><span class="model">stock.quant</span></div></li>
+            <li><div class="row item s-ok"><span class="label">สินค้าชุด (Kit)</span><span class="model">mrp.bom · phantom</span></div></li>
+            <li><div class="row item s-ok"><span class="label">มูลค่าสินค้าคงเหลือ</span><span class="model">stock.valuation.layer</span></div></li>
+          </ul>
+          <div class="note" style="padding-top:8px">ต้องตรวจว่าหมวดสินค้าตั้งเป็น <b>Perpetual</b> จึงจะลงบัญชีอัตโนมัติ</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>บัญชี <span class="tag">Accounting</span></h2>
+        <div class="card-body">
+          <ul class="branch" style="padding-left:2px">
+            <li><div class="row item s-ok"><span class="label">ผังบัญชีไทย</span><span class="model">l10n_th</span></div></li>
+            <li><div class="row item s-ok"><span class="label">สมุดรายวัน</span><span class="model">account.move</span></div></li>
+            <li><div class="row item s-ok"><span class="label">งบดุล · งบทดลอง</span><span class="model">account_financial_report</span></div></li>
+            <li><div class="row item s-ok"><span class="label">งบกำไรขาดทุน</span><span class="model">account_financial_report</span></div></li>
+            <li><div class="row item s-ok"><span class="label">รายงานภาษี</span><span class="model">Tax Report</span></div></li>
+            <li><div class="row item s-ok"><span class="label">ทะเบียนสินทรัพย์</span><span class="model">account.asset</span></div></li>
+            <li><div class="row item s-ok"><span class="label">ค่าเสื่อมราคาอัตโนมัติ</span><span class="model">account.asset.line</span></div></li>
+            <li><div class="row item s-ok"><span class="label">ศูนย์ต้นทุน</span><span class="model">analytic_distribution</span></div></li>
+            <li><div class="row item s-ok"><span class="label">ปิดงวดบัญชี</span><span class="model">lock_date</span></div></li>
+            <li>
+              <div class="row item s-gap"><span class="label">กระทบยอดธนาคาร</span><span class="model">account_reconcile_oca</span></div>
+              <div class="note">มีแต่โมเดลสเตทเมนต์ · <b>หน้าจอจับคู่ยังไม่ติดตั้ง</b></div>
+            </li>
+            <li>
+              <div class="row item s-gap"><span class="label">เมนู “บัญชี” จัดใหม่</span><span class="model">thai_accounting_core</span></div>
+              <div class="note">เมนูยังเป็นแบบมาตรฐานของ Odoo</div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>รายงาน <span class="tag">Reports</span></h2>
+        <div class="card-body">
+          <ul class="branch" style="padding-left:2px">
+            <li><div class="row item s-ok"><span class="label">รายงานซื้อ</span><span class="model">purchase.report</span></div></li>
+            <li><div class="row item s-ok"><span class="label">รายงานขาย</span><span class="model">sale.report</span></div></li>
+            <li><div class="row item s-ok"><span class="label">สินค้าเคลื่อนไหว</span><span class="model">stock.move</span></div></li>
+            <li><div class="row item s-ok"><span class="label">แยกประเภท (GL)</span><span class="model">General Ledger</span></div></li>
+            <li><div class="row item s-ok"><span class="label">ค้างรับ (PO)</span><span class="model">purchase.order</span></div></li>
+            <li><div class="row item s-ok"><span class="label">ค้างส่ง (SO)</span><span class="model">sale.order</span></div></li>
+            <li><div class="row item s-ok"><span class="label">อายุลูกหนี้ · เจ้าหนี้</span><span class="model">Aged Partner Balance</span></div></li>
+            <li><div class="row item s-ok"><span class="label">หนังสือรับรอง 50 ทวิ</span><span class="model">QWeb <span class="star">★</span></span></div></li>
+            <li>
+              <div class="row item s-gap"><span class="label">แบบ ภ.ง.ด. 3 / 53</span><span class="model">—</span></div>
+              <div class="note">มีฟิลด์ระบุแบบ แต่ไม่มีรายงานสรุป</div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ สิ่งที่ยังขาด ═══════════ -->
+  <section class="gaps">
+    <h2>สิ่งที่ยังขาด</h2>
+    <p class="sub">เรียงตามความเร่งด่วน — เริ่มจากเรื่องที่กระทบงบการเงินและการยื่นภาษีก่อน</p>
+
+    <div class="gapgrid">
+
+      <article class="gapcard crit">
+        <h3><span class="lg s-crit"><i class="dot"></i></span> ต้องแก้ก่อนใช้งานจริง <span class="cnt">3 รายการ</span></h3>
+        <p>กระทบความถูกต้องของงบการเงินโดยตรง</p>
+        <ol>
+          <li>
+            <span class="t">WHT ไม่สร้างรายการบัญชี</span>
+            <span class="d">โมดูลเพิ่มแค่ฟิลด์ ไม่ได้ override การสร้างบรรทัดบัญชี → ธนาคารถูกเครดิตเต็มจำนวน ไม่มีหนี้สินภาษีค้างจ่าย ต้องลงรายการปรับปรุงเองทุกครั้ง</span>
+          </li>
+          <li>
+            <span class="t">ฐานคำนวณ WHT รวม VAT</span>
+            <span class="d"><code>_onchange_wht_tax_id</code> ดึง <code>payment.amount</code> ซึ่งรวม VAT มาเป็นฐาน แต่ WHT ต้องคิดจากยอดก่อน VAT → คำนวณผิดทุกรายการถ้าไม่แก้เอง</span>
+          </li>
+          <li>
+            <span class="t">ไม่มีภาษีขายรอเรียกเก็บ</span>
+            <span class="d">ค่าบริการตามกฎหมายไทยรับรู้ภาษีขายเมื่อรับเงิน แต่ระบบรับรู้ตอนออกใบกำกับภาษี → เสี่ยงยื่นแบบผิดงวด</span>
+          </li>
+        </ol>
+      </article>
+
+      <article class="gapcard warn">
+        <h3><span class="lg s-warn"><i class="dot"></i></span> ควรแก้ไข <span class="cnt">4 รายการ</span></h3>
+        <p>กระทบความถูกต้องของบัญชีย่อยลูกหนี้–เจ้าหนี้</p>
+        <ol>
+          <li>
+            <span class="t">เช็คไม่ตัดหนี้อัตโนมัติ</span>
+            <span class="d"><code>_create_clearing_entry()</code> ลงบัญชีแล้วจบ ไม่เรียก <code>reconcile()</code> → บัญชีลูกหนี้/เจ้าหนี้มียอดค้างซ้อนกัน ต้องจับคู่เอง</span>
+          </li>
+          <li>
+            <span class="t">เช็คคืนไม่กลับรายการ</span>
+            <span class="d"><code>action_bounce()</code> เปลี่ยนแค่สถานะ รายการบัญชีตอนเช็คผ่านยังค้างอยู่</span>
+          </li>
+          <li>
+            <span class="t">ไม่มีรายงาน ภ.ง.ด. 3 / 53</span>
+            <span class="d">มีฟิลด์ <code>wht_pnd_type</code> แต่ไม่มีการสรุปยอดรายเดือนหรือไฟล์ยื่นกรมสรรพากร</span>
+          </li>
+          <li>
+            <span class="t">เลขที่เช็คจ่ายไม่มีเลขรัน</span>
+            <span class="d">มี sequence เฉพาะใบวางบิล (<code>BN/ปี/00001</code>) ส่วนเลขที่เช็คกรอกเอง → คุมสมุดเช็คจ่ายด้วยระบบไม่ได้</span>
+          </li>
+        </ol>
+      </article>
+
+      <article class="gapcard gap">
+        <h3><span class="lg s-gap"><i class="dot"></i></span> ยังไม่ได้ติดตั้ง <span class="cnt">5 โมดูล</span></h3>
+        <p>มีโค้ดพร้อมในโฟลเดอร์ เปิดใช้งานได้ทันที</p>
+        <ol>
+          <li>
+            <span class="t">account_reconcile_oca</span>
+            <span class="d">หน้าจอกระทบยอดธนาคาร — จำเป็นถ้าต้องการจับคู่สเตทเมนต์ในระบบ</span>
+          </li>
+          <li>
+            <span class="t">purchase_requisition</span>
+            <span class="d">ใบขอซื้อ (PR) — ติดตั้งถ้าต้องการขั้นตอนขออนุมัติก่อนออก PO</span>
+          </li>
+          <li>
+            <span class="t">thai_accounting_core</span>
+            <span class="d">จัดเมนู “บัญชี” ใหม่ — ตอนนี้เมนูยังเป็นแบบมาตรฐานของ Odoo</span>
+          </li>
+          <li>
+            <span class="t">l10n_th_partner · l10n_th_base_sequence</span>
+            <span class="d">ข้อมูลผู้ติดต่อแบบไทย และรูปแบบเลขรันเอกสารตามมาตรฐานไทย</span>
+          </li>
+          <li>
+            <span class="t">account_lock_date_update</span>
+            <span class="d">ปิดงวดบัญชีแบบละเอียดรายสมุดรายวัน (แกนหลักใช้ได้อยู่แล้ว)</span>
+          </li>
+        </ol>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    ข้อมูลสถานะติดตั้งและจำนวนข้อมูล ตรวจสอบจากตาราง <code>ir_module_module</code> และตารางธุรกรรมในฐานข้อมูล <code>odoo</code> เมื่อ 11 ส.ค. 2569 ·
+    ข้อจำกัดเชิงฟังก์ชันอ่านจากซอร์สโค้ดใน <code>custom_addons/thai_accounting_extensions/</code> โดยตรง ·
+    รายละเอียดเชิงลึกและลำดับการแก้ไขอยู่ใน <code>ERP_Data_Flow_and_Dictionary_TH.md</code>
+  </footer>
+
+</div>

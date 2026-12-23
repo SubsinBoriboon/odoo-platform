@@ -1,0 +1,44 @@
+# ──────────────────────────────────────────────────
+# Odoo ERP Project — .gitignore
+# ──────────────────────────────────────────────────
+
+# Environment / Secrets
+.env
+
+# Docker volumes (if stored locally)
+pgdata/
+odoo-web-data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backups (large binary files)
+backups/*.dump
+backups/*.zip
+backups/*.sql.gz
+
+# Logs
+*.log
+
+# Secrets/config with passwords (use *.example)
+config/odoo.conf
+
+# External OCA repos (clone via setup.md)
+oca_addons/
+backups/.env.bak*

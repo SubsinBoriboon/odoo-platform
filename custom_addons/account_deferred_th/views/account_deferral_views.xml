@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_deferral_tree" model="ir.ui.view">
+        <field name="name">account.deferral.tree</field>
+        <field name="model">account.deferral</field>
+        <field name="arch" type="xml">
+            <tree decoration-muted="state in ('done','cancel')" decoration-info="state == 'running'">
+                <field name="name"/>
+                <field name="description"/>
+                <field name="partner_id"/>
+                <field name="start_date"/>
+                <field name="months"/>
+                <field name="total_amount" sum="รวม"/>
+                <field name="posted_amount" sum="รวม"/>
+                <field name="remaining_amount" sum="รวม"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_account_deferral_form" model="ir.ui.view">
+        <field name="name">account.deferral.form</field>
+        <field name="model">account.deferral</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="ยืนยันและเริ่มทยอยรับรู้"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_compute_schedule" type="object" string="คำนวณตารางงวด"
+                            invisible="state != 'draft'"/>
+                    <button name="action_post_due" type="object" string="ผ่านรายการที่ถึงกำหนดตอนนี้"
+                            invisible="state != 'running'"/>
+                    <button name="action_cancel" type="object" string="ยกเลิก"
+                            invisible="state not in ('draft','running')"
+                            confirm="ยืนยันการยกเลิก?"/>
+                    <button name="action_reset_draft" type="object" string="กลับเป็นร่าง"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,running,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="deferral_type" readonly="state != 'draft'"/>
+                            <field name="description" readonly="state != 'draft'"/>
+                            <field name="source_move_id" readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="company_id"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="total_amount" readonly="state != 'draft'"/>
+                            <field name="start_date" readonly="state != 'draft'"/>
+                            <field name="months" readonly="state != 'draft'"/>
+                            <field name="posted_amount"/>
+                            <field name="remaining_amount"/>
+                        </group>
+                    </group>
+                    <group string="บัญชีที่ใช้">
+                        <group>
+                            <field name="deferral_account_id" readonly="state != 'draft'"/>
+                            <field name="recognition_account_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="journal_id" readonly="state != 'draft'"/>
+                            <field name="reclass_original" readonly="state != 'draft'"/>
+                            <field name="reclass_move_id" invisible="not reclass_move_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="ตารางงวด">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <tree editable="bottom" decoration-success="state == 'posted'">
+                                    <field name="date"/>
+                                    <field name="amount" sum="รวม"/>
+                                    <field name="move_id" readonly="1"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <button name="action_post_now" type="object" string="ผ่านรายการทันที"
+                                            invisible="move_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_account_deferral_search" model="ir.ui.view">
+        <field name="name">account.deferral.search</field>
+        <field name="model">account.deferral</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="partner_id"/>
+                <filter name="running" string="กำลังทยอยรับรู้" domain="[('state','=','running')]"/>
+                <filter name="draft" string="ร่าง" domain="[('state','=','draft')]"/>
+                <filter name="done" string="รับรู้ครบแล้ว" domain="[('state','=','done')]"/>
+                <group expand="0" string="จัดกลุ่ม">
+                    <filter name="g_state" string="สถานะ" context="{'group_by':'state'}"/>
+                    <filter name="g_partner" string="คู่ค้า" context="{'group_by':'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_deferral_revenue" model="ir.actions.act_window">
+        <field name="name">รายได้รอตัดบัญชี</field>
+        <field name="res_model">account.deferral</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('deferral_type','=','revenue')]</field>
+        <field name="context">{'default_deferral_type': 'revenue'}</field>
+    </record>
+    <record id="action_deferral_expense" model="ir.actions.act_window">
+        <field name="name">ค่าใช้จ่ายจ่ายล่วงหน้า</field>
+        <field name="res_model">account.deferral</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('deferral_type','=','expense')]</field>
+        <field name="context">{'default_deferral_type': 'expense'}</field>
+    </record>
+
+    <menuitem id="menu_deferral_root" name="รอตัดบัญชี (Deferred)"
+              parent="account.menu_finance_entries" sequence="90"
+              groups="account.group_account_user"/>
+    <menuitem id="menu_deferral_revenue" name="รายได้รอตัดบัญชี"
+              parent="menu_deferral_root" action="action_deferral_revenue" sequence="1"/>
+    <menuitem id="menu_deferral_expense" name="ค่าใช้จ่ายจ่ายล่วงหน้า"
+              parent="menu_deferral_root" action="action_deferral_expense" sequence="2"/>
+</odoo>

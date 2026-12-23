@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         QWeb Report: ใบวางบิล (Billing Note)
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <template id="report_billing_note">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: 'TH Sarabun New', 'Sarabun', sans-serif; font-size: 14pt;">
+
+                        <!-- ─── Header ──────────────────────────── -->
+                        <div class="text-center" style="margin-bottom: 20px;">
+                            <h2 style="font-weight: bold;">ใบวางบิล / Billing Note</h2>
+                        </div>
+
+                        <!-- ─── Document Info ───────────────────── -->
+                        <div class="row" style="margin-bottom: 15px;">
+                            <div class="col-6">
+                                <table class="table-sm" style="width: 100%;">
+                                    <tr>
+                                        <td style="width: 35%;"><strong>ลูกค้า (Customer):</strong></td>
+                                        <td><span t-field="o.partner_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>ที่อยู่ (Address):</strong></td>
+                                        <td>
+                                            <span t-field="o.partner_id"
+                                                  t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>เลขประจำตัวผู้เสียภาษี:</strong></td>
+                                        <td><span t-field="o.partner_id.vat"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table-sm" style="width: 100%;">
+                                    <tr>
+                                        <td style="width: 45%;"><strong>เลขที่ (No.):</strong></td>
+                                        <td><span t-field="o.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>วันที่วางบิล (Date):</strong></td>
+                                        <td><span t-field="o.date" t-options='{"format": "dd/MM/yyyy"}'/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>กำหนดชำระ (Due):</strong></td>
+                                        <td><span t-field="o.expected_payment_date" t-options='{"format": "dd/MM/yyyy"}'/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- ─── Invoice Table ───────────────────── -->
+                        <table class="table table-bordered" style="font-size: 13pt;">
+                            <thead>
+                                <tr style="background-color: #f0f0f0;">
+                                    <th style="width: 5%;" class="text-center">ลำดับ</th>
+                                    <th style="width: 20%;">เลขที่ใบแจ้งหนี้</th>
+                                    <th style="width: 15%;">วันที่</th>
+                                    <th style="width: 30%;">รายละเอียด</th>
+                                    <th style="width: 15%;" class="text-end">ยอดรวม</th>
+                                    <th style="width: 15%;" class="text-end">ยอมค้างชำระ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="idx" t-value="0"/>
+                                <t t-foreach="o.invoice_ids" t-as="inv">
+                                    <t t-set="idx" t-value="idx + 1"/>
+                                    <tr>
+                                        <td class="text-center"><t t-out="idx"/></td>
+                                        <td><span t-field="inv.name"/></td>
+                                        <td><span t-field="inv.invoice_date" t-options='{"format": "dd/MM/yyyy"}'/></td>
+                                        <td><span t-field="inv.ref"/></td>
+                                        <td class="text-end">
+                                            <span t-field="inv.amount_total"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="inv.amount_residual"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot>
+                                <tr style="font-weight: bold; font-size: 14pt;">
+                                    <td colspan="4" class="text-end">รวมยอมค้างชำระทั้งสิ้น (Total Outstanding):</td>
+                                    <td class="text-end" colspan="2">
+                                        <span t-field="o.total_amount"
+                                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <!-- ─── Notes ───────────────────────────── -->
+                        <t t-if="o.note">
+                            <div style="margin-top: 10px;">
+                                <strong>หมายเหตุ (Notes):</strong>
+                                <p t-field="o.note"/>
+                            </div>
+                        </t>
+
+                        <!-- ─── Signature ───────────────────────── -->
+                        <div class="row" style="margin-top: 50px;">
+                            <div class="col-6 text-center">
+                                <p>ลงชื่อ ................................................</p>
+                                <p>ผู้วางบิล (Biller)</p>
+                                <p>วันที่ ....../....../......</p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p>ลงชื่อ ................................................</p>
+                                <p>ผู้รับวางบิล (Recipient)</p>
+                                <p>วันที่ ....../....../......</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

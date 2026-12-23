@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         QWeb Report: หนังสือรับรองการหัก ณ ที่จ่าย (50 ทวิ)
+         WHT Certificate — Thai Revenue Department Format
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <template id="report_wht_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: 'TH Sarabun New', 'Sarabun', sans-serif; font-size: 14pt;">
+
+                        <!-- ─── Header ──────────────────────────── -->
+                        <div class="text-center" style="margin-bottom: 20px;">
+                            <h3 style="font-weight: bold;">หนังสือรับรองการหัก ภาษี ณ ที่จ่าย</h3>
+                            <p>ตามมาตรา 50 ทวิ แห่งประมวลรัษฎากร</p>
+                        </div>
+
+                        <!-- ─── Certificate Info ────────────────── -->
+                        <div class="row" style="margin-bottom: 15px;">
+                            <div class="col-6">
+                                <strong>เลขที่:</strong>
+                                <span t-field="o.wht_reference"/>
+                            </div>
+                            <div class="col-6 text-end">
+                                <strong>วันที่:</strong>
+                                <span t-field="o.wht_date"/>
+                            </div>
+                        </div>
+
+                        <!-- ─── Payer (ผู้จ่ายเงิน / บริษัท) ──── -->
+                        <div style="border: 1px solid #000; padding: 10px; margin-bottom: 10px;">
+                            <h5 style="font-weight: bold;">ผู้มีหน้าที่หักภาษี ณ ที่จ่าย (ผู้จ่ายเงิน)</h5>
+                            <div class="row">
+                                <div class="col-12">
+                                    <strong>ชื่อ:</strong>
+                                    <span t-field="o.company_id.partner_id.name"/>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <strong>เลขประจำตัวผู้เสียภาษี:</strong>
+                                    <span t-field="o.company_id.vat"/>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <strong>ที่อยู่:</strong>
+                                    <span t-field="o.company_id.partner_id" t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ─── Payee (ผู้รับเงิน / คู่ค้า) ───── -->
+                        <div style="border: 1px solid #000; padding: 10px; margin-bottom: 10px;">
+                            <h5 style="font-weight: bold;">ผู้ถูกหักภาษี ณ ที่จ่าย (ผู้รับเงิน)</h5>
+                            <div class="row">
+                                <div class="col-12">
+                                    <strong>ชื่อ:</strong>
+                                    <span t-field="o.partner_id.name"/>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <strong>เลขประจำตัวผู้เสียภาษี:</strong>
+                                    <span t-field="o.partner_id.vat"/>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <strong>ที่อยู่:</strong>
+                                    <span t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ─── PND Type ────────────────────────── -->
+                        <div style="margin-bottom: 10px;">
+                            <strong>ประเภทแบบยื่น:</strong>
+                            <t t-if="o.wht_pnd_type == 'pnd1'">
+                                <span>☑ ภ.ง.ด. 1 ☐ ภ.ง.ด. 3 ☐ ภ.ง.ด. 53</span>
+                            </t>
+                            <t t-if="o.wht_pnd_type == 'pnd3'">
+                                <span>☐ ภ.ง.ด. 1 ☑ ภ.ง.ด. 3 ☐ ภ.ง.ด. 53</span>
+                            </t>
+                            <t t-if="o.wht_pnd_type == 'pnd53'">
+                                <span>☐ ภ.ง.ด. 1 ☐ ภ.ง.ด. 3 ☑ ภ.ง.ด. 53</span>
+                            </t>
+                            <t t-if="not o.wht_pnd_type">
+                                <span>☐ ภ.ง.ด. 1 ☐ ภ.ง.ด. 3 ☐ ภ.ง.ด. 53</span>
+                            </t>
+                        </div>
+
+                        <!-- ─── Income Details Table ────────────── -->
+                        <table class="table table-bordered" style="font-size: 13pt;">
+                            <thead>
+                                <tr style="background-color: #f0f0f0;">
+                                    <th style="width: 5%;">ลำดับ</th>
+                                    <th style="width: 40%;">ประเภทเงินได้พึงประเมินที่จ่าย</th>
+                                    <th style="width: 15%;">วันเดือนปีที่จ่าย</th>
+                                    <th style="width: 20%;" class="text-end">จำนวนเงินที่จ่าย</th>
+                                    <th style="width: 20%;" class="text-end">จำนวนเงินภาษีที่หัก</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-center">1</td>
+                                    <td>
+                                        <t t-if="o.wht_income_type">
+                                            <span t-field="o.wht_income_type"/>
+                                        </t>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-field="o.date" t-options='{"format": "dd/MM/yyyy"}'/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="o.wht_base_amount"
+                                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="o.wht_amount"
+                                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr style="font-weight: bold;">
+                                    <td colspan="3" class="text-end">รวมเงินที่จ่ายและภาษีที่หัก</td>
+                                    <td class="text-end">
+                                        <span t-field="o.wht_base_amount"
+                                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="o.wht_amount"
+                                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <!-- ─── Signature ───────────────────────── -->
+                        <div class="row" style="margin-top: 40px;">
+                            <div class="col-6 text-center">
+                                <p>ลงชื่อ ................................................</p>
+                                <p>ผู้จ่ายเงิน</p>
+                                <p>วันที่ ....../....../......</p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <p>ลงชื่อ ................................................</p>
+                                <p>ผู้รับเงิน</p>
+                                <p>วันที่ ....../....../......</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

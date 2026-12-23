@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════ รายงานภาษีซื้อ ═══════════ -->
+    <record id="view_purchase_tax_report_list" model="ir.ui.view">
+        <field name="name">purchase.tax.report.list</field>
+        <field name="model">purchase.tax.report</field>
+        <field name="arch" type="xml">
+            <tree string="รายงานภาษีซื้อ" create="false" edit="false" delete="false"
+                  decoration-muted="move_type == 'in_refund'">
+                <field name="invoice_date" string="วันที่"/>
+                <field name="name" string="เลขที่เอกสาร"/>
+                <field name="ref" string="เลขที่ใบกำกับภาษี"/>
+                <field name="partner_id" string="ผู้จำหน่าย"/>
+                <field name="partner_vat" string="เลขประจำตัวผู้เสียภาษี"/>
+                <field name="move_type" string="ประเภท"/>
+                <field name="tax_base_amount" string="มูลค่าฐานภาษี" sum="รวมฐานภาษี"/>
+                <field name="tax_amount" string="จำนวนภาษีซื้อ" sum="รวมภาษีซื้อ"/>
+                <field name="company_currency_id" column_invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_purchase_tax_report_search" model="ir.ui.view">
+        <field name="name">purchase.tax.report.search</field>
+        <field name="model">purchase.tax.report</field>
+        <field name="arch" type="xml">
+            <search string="ค้นหารายงานภาษีซื้อ">
+                <field name="name" string="เลขที่เอกสาร"/>
+                <field name="ref" string="เลขที่ใบกำกับภาษี"/>
+                <field name="partner_id" string="ผู้จำหน่าย"/>
+                <filter string="เดือนนี้" name="filter_this_month"
+                        domain="[('invoice_date', '&gt;=', context_today().strftime('%Y-%m-01'))]"/>
+                <separator/>
+                <filter string="บิลปกติ" name="filter_invoice" domain="[('move_type', '=', 'in_invoice')]"/>
+                <filter string="ใบลดหนี้" name="filter_refund" domain="[('move_type', '=', 'in_refund')]"/>
+                <group expand="0" string="จัดกลุ่มตาม">
+                    <filter string="เดือน" name="groupby_month" context="{'group_by': 'invoice_date:month'}"/>
+                    <filter string="ผู้จำหน่าย" name="groupby_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_purchase_tax_report" model="ir.actions.act_window">
+        <field name="name">รายงานภาษีซื้อ</field>
+        <field name="res_model">purchase.tax.report</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="view_purchase_tax_report_search"/>
+        <field name="context">{'search_default_filter_this_month': 1, 'search_default_groupby_partner': 0}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">ยังไม่มีรายการภาษีซื้อในช่วงที่เลือก</p>
+            <p>รายงานนี้รวบรวมภาษีซื้อจากบิลผู้จำหน่ายที่ยืนยันแล้วทุกใบ ใช้ประกอบการยื่น ภ.พ.30</p>
+        </field>
+    </record>
+
+    <!-- ═══════════ รายงานภาษีขาย ═══════════ -->
+    <record id="view_sale_tax_report_list" model="ir.ui.view">
+        <field name="name">sale.tax.report.list</field>
+        <field name="model">sale.tax.report</field>
+        <field name="arch" type="xml">
+            <tree string="รายงานภาษีขาย" create="false" edit="false" delete="false"
+                  decoration-muted="move_type == 'out_refund'">
+                <field name="invoice_date" string="วันที่"/>
+                <field name="name" string="เลขที่เอกสาร"/>
+                <field name="ref" string="เลขที่ใบกำกับภาษี"/>
+                <field name="partner_id" string="ลูกค้า"/>
+                <field name="partner_vat" string="เลขประจำตัวผู้เสียภาษี"/>
+                <field name="move_type" string="ประเภท"/>
+                <field name="tax_base_amount" string="มูลค่าฐานภาษี" sum="รวมฐานภาษี"/>
+                <field name="tax_amount" string="จำนวนภาษีขาย" sum="รวมภาษีขาย"/>
+                <field name="company_currency_id" column_invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_sale_tax_report_search" model="ir.ui.view">
+        <field name="name">sale.tax.report.search</field>
+        <field name="model">sale.tax.report</field>
+        <field name="arch" type="xml">
+            <search string="ค้นหารายงานภาษีขาย">
+                <field name="name" string="เลขที่เอกสาร"/>
+                <field name="ref" string="เลขที่ใบกำกับภาษี"/>
+                <field name="partner_id" string="ลูกค้า"/>
+                <filter string="เดือนนี้" name="filter_this_month"
+                        domain="[('invoice_date', '&gt;=', context_today().strftime('%Y-%m-01'))]"/>
+                <separator/>
+                <filter string="ใบแจ้งหนี้ปกติ" name="filter_invoice" domain="[('move_type', '=', 'out_invoice')]"/>
+                <filter string="ใบลดหนี้" name="filter_refund" domain="[('move_type', '=', 'out_refund')]"/>
+                <group expand="0" string="จัดกลุ่มตาม">
+                    <filter string="เดือน" name="groupby_month" context="{'group_by': 'invoice_date:month'}"/>
+                    <filter string="ลูกค้า" name="groupby_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sale_tax_report" model="ir.actions.act_window">
+        <field name="name">รายงานภาษีขาย</field>
+        <field name="res_model">sale.tax.report</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="view_sale_tax_report_search"/>
+        <field name="context">{'search_default_filter_this_month': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">ยังไม่มีรายการภาษีขายในช่วงที่เลือก</p>
+            <p>รายงานนี้รวบรวมภาษีขายจากใบแจ้งหนี้ลูกค้าที่ยืนยันแล้วทุกใบ ใช้ประกอบการยื่น ภ.พ.30</p>
+        </field>
+    </record>
+
+    <!-- ═══════════ เมนู ═══════════ -->
+    <menuitem id="menu_purchase_tax_report"
+              name="รายงานภาษีซื้อ"
+              parent="account.menu_finance_reports"
+              action="action_purchase_tax_report"
+              sequence="55"/>
+    <menuitem id="menu_sale_tax_report"
+              name="รายงานภาษีขาย"
+              parent="account.menu_finance_reports"
+              action="action_sale_tax_report"
+              sequence="56"/>
+
+</odoo>

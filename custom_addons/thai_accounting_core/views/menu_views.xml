@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         Thai Accounting Core — Menu Restructuring
+         Transform "ออกใบแจ้งหนี้" (Invoicing) → "บัญชี" (Accounting)
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <!-- ─── 1. RENAME TOP-LEVEL MENU ─────────────────────────────────── -->
+    <!-- Override account.menu_finance: change name from "ออกใบแจ้งหนี้" to "บัญชี" -->
+    <record id="account.menu_finance" model="ir.ui.menu">
+        <field name="name">บัญชี</field>
+        <field name="web_icon">account,static/description/icon.png</field>
+    </record>
+
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         2. CATEGORY SUBMENUS UNDER "บัญชี"
+         We create top-level category menus to organize the accounting
+         features into logical Thai-named groups.
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <!-- ─── 2.1 รายการบัญชี (Journal Entries) ──────────────────────── -->
+    <menuitem
+        id="menu_thai_journal_entries"
+        name="รายการบัญชี"
+        parent="account.menu_finance"
+        sequence="10"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_journal_entries_all"
+        name="รายการบันทึกบัญชี (Journal Entries)"
+        parent="menu_thai_journal_entries"
+        action="account.action_move_journal_line"
+        sequence="10"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_journal_items"
+        name="รายการเคลื่อนไหว (Journal Items)"
+        parent="menu_thai_journal_entries"
+        action="account.action_account_moves_all"
+        sequence="20"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+
+    <!-- ─── 2.2 สมุดรายวัน (Journals) ─────────────────────────────── -->
+    <menuitem
+        id="menu_thai_journals"
+        name="สมุดรายวัน"
+        parent="account.menu_finance"
+        sequence="20"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_journals_list"
+        name="สมุดรายวันทั้งหมด (All Journals)"
+        parent="menu_thai_journals"
+        action="account.action_account_journal_form"
+        sequence="10"
+        groups="account.group_account_manager"
+    />
+
+
+    <!-- ─── 2.3 ผังบัญชี (Chart of Accounts) ──────────────────────── -->
+    <menuitem
+        id="menu_thai_coa"
+        name="ผังบัญชี"
+        parent="account.menu_finance"
+        sequence="30"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_coa_list"
+        name="ผังบัญชี (Chart of Accounts)"
+        parent="menu_thai_coa"
+        action="account.action_account_form"
+        sequence="10"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_account_groups"
+        name="กลุ่มบัญชี (Account Groups)"
+        parent="menu_thai_coa"
+        action="account.action_account_group_tree_list"
+        sequence="20"
+        groups="account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_account_tags"
+        name="แท็กบัญชี (Account Tags)"
+        parent="menu_thai_coa"
+        action="account.action_account_tag_form"
+        sequence="30"
+        groups="account.group_account_manager"
+    />
+
+
+    <!-- ─── 2.4 การกระทบยอด (Reconciliation) ──────────────────────── -->
+    <menuitem
+        id="menu_thai_reconciliation"
+        name="การกระทบยอด"
+        parent="account.menu_finance"
+        sequence="40"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_reconcile_oca"
+        name="กระทบยอดธนาคาร (Bank Reconciliation)"
+        parent="menu_thai_reconciliation"
+        action="account_reconcile_oca.account_account_reconcile_act_window"
+        sequence="10"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_bank_statements"
+        name="รายการเดินบัญชี (Bank Statements)"
+        parent="menu_thai_reconciliation"
+        action="account_reconcile_oca.account_bank_statement_action_edit"
+        sequence="20"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+
+    <!-- ─── 2.5 สินทรัพย์ (Assets) ────────────────────────────────── -->
+    <menuitem
+        id="menu_thai_assets"
+        name="สินทรัพย์"
+        parent="account.menu_finance"
+        sequence="50"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_assets_list"
+        name="ทะเบียนสินทรัพย์ (Asset Register)"
+        parent="menu_thai_assets"
+        action="account_asset_management.account_asset_action"
+        sequence="10"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_assets_compute"
+        name="คำนวณค่าเสื่อมราคา (Compute Depreciation)"
+        parent="menu_thai_assets"
+        action="account_asset_management.account_asset_compute_action"
+        sequence="20"
+        groups="account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_assets_profiles"
+        name="ประเภทสินทรัพย์ (Asset Profiles)"
+        parent="menu_thai_assets"
+        action="account_asset_management.account_asset_profile_action"
+        sequence="30"
+        groups="account.group_account_manager"
+    />
+
+
+    <!-- ─── 2.6 ภาษีและ WHT (Taxes & Withholding) ─────────────────── -->
+    <menuitem
+        id="menu_thai_taxes"
+        name="ภาษีและ WHT"
+        parent="account.menu_finance"
+        sequence="60"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_tax_list"
+        name="อัตราภาษี (Tax Rates)"
+        parent="menu_thai_taxes"
+        action="account.action_tax_form"
+        sequence="10"
+        groups="account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_fiscal_positions"
+        name="ตำแหน่งภาษี (Fiscal Positions)"
+        parent="menu_thai_taxes"
+        action="account.action_account_fiscal_position_form"
+        sequence="20"
+        groups="account.group_account_manager"
+    />
+
+
+    <!-- ─── 2.7 รายงานทางการเงิน (Financial Reports) ──────────────── -->
+    <menuitem
+        id="menu_thai_financial_reports"
+        name="รายงานทางการเงิน"
+        parent="account.menu_finance"
+        sequence="70"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_report_gl"
+        name="สมุดรายวันทั่วไป (General Ledger)"
+        parent="menu_thai_financial_reports"
+        action="account_financial_report.action_general_ledger_wizard"
+        sequence="10"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_report_journal_ledger"
+        name="ทะเบียนสมุดรายวัน (Journal Ledger)"
+        parent="menu_thai_financial_reports"
+        action="account_financial_report.action_journal_ledger_wizard"
+        sequence="15"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_report_trial_balance"
+        name="งบทดลอง (Trial Balance)"
+        parent="menu_thai_financial_reports"
+        action="account_financial_report.action_trial_balance_wizard"
+        sequence="20"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_report_open_items"
+        name="รายการค้างชำระ (Open Items)"
+        parent="menu_thai_financial_reports"
+        action="account_financial_report.action_open_items_wizard"
+        sequence="30"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_report_aged_partner"
+        name="ยอดค้างตามอายุหนี้ (Aged Partner Balance)"
+        parent="menu_thai_financial_reports"
+        action="account_financial_report.action_aged_partner_balance_wizard"
+        sequence="40"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_report_vat"
+        name="รายงานภาษีมูลค่าเพิ่ม (VAT Report)"
+        parent="menu_thai_financial_reports"
+        action="account_financial_report.action_vat_report_wizard"
+        sequence="50"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         3. INVOICING SUBMENUS (ออกเอกสาร)
+         Keep the existing invoicing actions accessible under a renamed
+         Thai category for vendor bills and customer invoices.
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <menuitem
+        id="menu_thai_invoicing"
+        name="ออกเอกสาร"
+        parent="account.menu_finance"
+        sequence="5"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_customer_invoices"
+        name="ใบแจ้งหนี้ลูกค้า (Customer Invoices)"
+        parent="menu_thai_invoicing"
+        action="account.action_move_out_invoice_type"
+        sequence="10"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_customer_credit_notes"
+        name="ใบลดหนี้ลูกค้า (Credit Notes)"
+        parent="menu_thai_invoicing"
+        action="account.action_move_out_refund_type"
+        sequence="20"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_vendor_bills"
+        name="บิลผู้ขาย (Vendor Bills)"
+        parent="menu_thai_invoicing"
+        action="account.action_move_in_invoice_type"
+        sequence="30"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_vendor_refunds"
+        name="ใบลดหนี้ผู้ขาย (Vendor Refunds)"
+        parent="menu_thai_invoicing"
+        action="account.action_move_in_refund_type"
+        sequence="40"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_thai_payments"
+        name="ใบชำระเงิน (Payments)"
+        parent="menu_thai_invoicing"
+        action="account.action_account_payments"
+        sequence="50"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+</odoo>

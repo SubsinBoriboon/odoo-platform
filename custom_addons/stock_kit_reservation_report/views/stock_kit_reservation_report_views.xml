@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════ List View ═══════════ -->
+    <record id="view_stock_kit_reservation_report_list" model="ir.ui.view">
+        <field name="name">stock.kit.reservation.report.list</field>
+        <field name="model">stock.kit.reservation.report</field>
+        <field name="arch" type="xml">
+            <tree string="ค้างจองสินค้าชุด" decoration-danger="is_short" create="false" edit="false" delete="false">
+                <field name="origin" string="เอกสารต้นทาง"/>
+                <field name="partner_id" string="คู่ค้า"/>
+                <field name="kit_product_id" string="สินค้าชุด (Kit)"/>
+                <field name="kit_qty" string="จำนวนชุดที่สั่ง"/>
+                <field name="component_product_id" string="ชิ้นส่วนย่อยที่ขาด"/>
+                <field name="component_demand_qty" string="ต้องการ"/>
+                <field name="component_reserved_qty" string="จองได้"/>
+                <field name="component_shortage_qty" string="ขาด" sum="ขาดรวม"/>
+                <field name="state" string="สถานะใบนำส่ง"/>
+                <field name="scheduled_date" string="วันที่กำหนดการ"/>
+                <field name="is_short" column_invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ═══════════ Search View ═══════════ -->
+    <record id="view_stock_kit_reservation_report_search" model="ir.ui.view">
+        <field name="name">stock.kit.reservation.report.search</field>
+        <field name="model">stock.kit.reservation.report</field>
+        <field name="arch" type="xml">
+            <search string="ค้นหาค้างจองสินค้าชุด">
+                <field name="origin" string="เอกสารต้นทาง"/>
+                <field name="kit_product_id" string="สินค้าชุด (Kit)"/>
+                <field name="component_product_id" string="ชิ้นส่วนย่อย"/>
+                <field name="partner_id" string="คู่ค้า"/>
+                <filter string="ค้างจอง (ขาดของ) — ตัวกรองเริ่มต้น" name="filter_is_short" domain="[('is_short', '=', True)]"/>
+                <filter string="พร้อมส่งแล้ว (ไม่ขาดของ)" name="filter_ready" domain="[('is_short', '=', False)]"/>
+                <separator/>
+                <filter string="วันนี้" name="filter_today"
+                        domain="[('scheduled_date', '&gt;=', context_today().strftime('%Y-%m-%d')),
+                                 ('scheduled_date', '&lt;', (context_today() + relativedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="จัดกลุ่มตาม">
+                    <filter string="สินค้าชุด (Kit)" name="groupby_kit" context="{'group_by': 'kit_product_id'}"/>
+                    <filter string="ชิ้นส่วนย่อยที่ขาด" name="groupby_component" context="{'group_by': 'component_product_id'}"/>
+                    <filter string="คู่ค้า" name="groupby_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="สถานะใบนำส่ง" name="groupby_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ═══════════ Action ═══════════ -->
+    <record id="action_stock_kit_reservation_report" model="ir.actions.act_window">
+        <field name="name">ค้างจองสินค้าชุด (Kit Reservation)</field>
+        <field name="res_model">stock.kit.reservation.report</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="view_stock_kit_reservation_report_search"/>
+        <field name="context">{'search_default_filter_is_short': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ไม่มีสินค้าชุดที่ค้างจองอยู่ในขณะนี้
+            </p>
+            <p>
+                รายงานนี้แสดงสินค้าชุด (Kit) ที่ยังส่งไม่ได้ เพราะชิ้นส่วนย่อย
+                บางตัวยังขาด — ลบตัวกรอง "ค้างจอง" เพื่อดูรายการที่พร้อมส่งด้วย
+            </p>
+        </field>
+    </record>
+
+    <!-- ═══════════ Menu ═══════════ -->
+    <menuitem id="menu_stock_kit_reservation_report"
+              name="ค้างจองสินค้าชุด"
+              action="action_stock_kit_reservation_report"
+              parent="stock.menu_warehouse_report"
+              sequence="235"/>
+
+</odoo>

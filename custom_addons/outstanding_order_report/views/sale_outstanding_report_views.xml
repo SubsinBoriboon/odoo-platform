@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sale_outstanding_report_tree" model="ir.ui.view">
+        <field name="name">sale.outstanding.report.tree</field>
+        <field name="model">sale.outstanding.report</field>
+        <field name="arch" type="xml">
+            <tree string="รายงานค้างส่ง (SO)" create="false" edit="false" delete="false">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="date_order"/>
+                <field name="commitment_date"/>
+                <field name="qty_ordered" sum="รวมสั่ง"/>
+                <field name="qty_delivered" sum="รวมส่งแล้ว"/>
+                <field name="qty_outstanding" sum="รวมค้างส่ง"/>
+                <field name="product_uom"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_sale_outstanding_report_search" model="ir.ui.view">
+        <field name="name">sale.outstanding.report.search</field>
+        <field name="model">sale.outstanding.report</field>
+        <field name="arch" type="xml">
+            <search string="รายงานค้างส่ง (SO)">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <group expand="0" string="จัดกลุ่มตาม">
+                    <filter name="group_partner" string="ลูกค้า" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_order" string="ใบสั่งขาย" context="{'group_by': 'order_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sale_outstanding_report" model="ir.actions.act_window">
+        <field name="name">รายงานค้างส่ง (SO)</field>
+        <field name="res_model">sale.outstanding.report</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="view_sale_outstanding_report_search"/>
+    </record>
+
+    <menuitem id="menu_sale_outstanding_report"
+              name="รายงานค้างส่ง (SO)"
+              parent="sale.menu_sale_report"
+              action="action_sale_outstanding_report"
+              sequence="20"/>
+
+</odoo>

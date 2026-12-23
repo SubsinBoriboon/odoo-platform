@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_account_currency_revaluation_wizard_form" model="ir.ui.view">
+        <field name="name">account.currency.revaluation.wizard.form</field>
+        <field name="model">account.currency.revaluation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="การแปลงค่าเงินต่างประเทศ">
+                <header>
+                    <button name="action_compute_lines" type="object" string="คำนวณรายการ"
+                            class="btn-primary" invisible="state == 'posted'"/>
+                    <button name="action_post" type="object" string="บันทึกบัญชี"
+                            class="btn-primary" confirm="ยืนยันบันทึกรายการปรับมูลค่าอัตราแลกเปลี่ยน? ระบบจะสร้างรายการบันทึกบัญชีใหม่ 1 ใบ"
+                            invisible="state == 'posted' or not line_ids"/>
+                    <button name="action_view_move" type="object" string="ดูรายการบันทึกบัญชี"
+                            invisible="state != 'posted'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert" invisible="state == 'posted'">
+                        เครื่องมือนี้จะปรับมูลค่ายอดคงเหลือลูกหนี้/เจ้าหนี้ที่เป็นสกุลเงินต่างประเทศ
+                        ให้ตรงกับอัตราแลกเปลี่ยน ณ วันที่เลือก โดย <b>จะไม่บันทึกบัญชีจนกว่าจะกด "บันทึกบัญชี"</b>
+                        — กด "คำนวณรายการ" ก่อนเพื่อตรวจสอบตัวอย่างผลลัพธ์
+                    </div>
+                    <div class="alert alert-success" role="alert" invisible="state != 'posted'">
+                        บันทึกบัญชีเรียบร้อยแล้ว
+                        <span invisible="not reversal_move_id">
+                            พร้อมสร้างรายการกลับรายการในวันถัดไปให้อัตโนมัติแล้ว
+                        </span>
+                        <field name="reversal_move_id" invisible="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state == 'posted'"/>
+                            <field name="revaluation_date" readonly="state == 'posted'"/>
+                            <field name="journal_id" readonly="state == 'posted'" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="auto_reverse" readonly="state == 'posted'"/>
+                            <field name="reversal_date" readonly="state == 'posted'" invisible="not auto_reverse"/>
+                            <field name="total_adjustment"/>
+                            <field name="company_currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="1">
+                        <tree editable="false" decoration-success="adjustment &gt; 0" decoration-danger="adjustment &lt; 0">
+                            <field name="move_id" string="เอกสารต้นทาง"/>
+                            <field name="account_id" string="บัญชี"/>
+                            <field name="partner_id" string="คู่ค้า"/>
+                            <field name="currency_id" string="สกุลเงิน"/>
+                            <field name="residual_currency" string="ยอดคงเหลือ (ตปท.)"/>
+                            <field name="residual_company_currency" string="มูลค่าตามบัญชีเดิม"/>
+                            <field name="current_rate_value" string="มูลค่าตามอัตราล่าสุด"/>
+                            <field name="adjustment" string="กำไร/(ขาดทุน)" sum="รวม"/>
+                            <field name="company_currency_id" column_invisible="1"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_account_currency_revaluation_wizard" model="ir.actions.act_window">
+        <field name="name">การแปลงค่าเงินต่างประเทศ</field>
+        <field name="res_model">account.currency.revaluation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_account_currency_revaluation_wizard"
+              name="การแปลงค่าเงินต่างประเทศ"
+              action="action_account_currency_revaluation_wizard"
+              parent="account.menu_finance_entries_generate_entries"
+              groups="account.group_account_manager"
+              sequence="15"/>
+
+</odoo>

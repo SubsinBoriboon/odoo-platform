@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         ทางลัดเพิ่มเติม — ให้โผล่ที่เมนู "การรายงาน" ของฝั่งบัญชีด้วย
+         (นอกเหนือจากที่มีอยู่แล้วใน ☰ สั่งซื้อ / ☰ การขาย)
+         ชี้ไปที่ action เดิมตัวเดียวกันทั้งหมด ไม่มีข้อมูลซ้ำซ้อน
+         แค่เพิ่มทางเข้าให้ทีมบัญชีหาเจอง่ายขึ้นเท่านั้น
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <menuitem id="menu_purchase_outstanding_report_accounting"
+              name="รายงานค้างรับ (PO)"
+              parent="account.menu_finance_reports"
+              action="action_purchase_outstanding_report"
+              sequence="50"/>
+
+    <menuitem id="menu_sale_outstanding_report_accounting"
+              name="รายงานค้างส่ง (SO)"
+              parent="account.menu_finance_reports"
+              action="action_sale_outstanding_report"
+              sequence="51"/>
+
+</odoo>

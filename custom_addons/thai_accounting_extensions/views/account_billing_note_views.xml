@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         Billing Note — Views
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- ─── Form View ────────────────────────────────────────────── -->
+    <record id="view_billing_note_form" model="ir.ui.view">
+        <field name="name">account.billing.note.form</field>
+        <field name="model">account.billing.note</field>
+        <field name="arch" type="xml">
+            <form string="ใบวางบิล (Billing Note)">
+                <header>
+                    <button name="action_confirm"
+                            string="ยืนยัน (Confirm)"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_done"
+                            string="เสร็จสิ้น (Done)"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_cancel"
+                            string="ยกเลิก (Cancel)"
+                            type="object"
+                            invisible="state in ('done', 'cancelled')"/>
+                    <button name="action_reset_to_draft"
+                            string="กลับเป็นร่าง (Reset to Draft)"
+                            type="object"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"
+                                   readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="date"
+                                   readonly="state != 'draft'"/>
+                            <field name="expected_payment_date"
+                                   readonly="state not in ('draft', 'confirmed')"/>
+                        </group>
+                        <group>
+                            <field name="total_amount"/>
+                            <field name="invoice_count"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="ใบแจ้งหนี้ (Invoices)" name="invoices">
+                            <field name="invoice_ids"
+                                   readonly="state != 'draft'"
+                                   options="{'no_create': True}">
+                                <tree>
+                                    <field name="name" string="เลขที่"/>
+                                    <field name="invoice_date" string="วันที่"/>
+                                    <field name="amount_total" string="ยอมรวม" sum="Total"/>
+                                    <field name="amount_residual" string="ยอดค้างชำระ" sum="Residual"/>
+                                    <field name="payment_state" string="สถานะชำระ"
+                                           widget="badge"
+                                           decoration-danger="payment_state == 'not_paid'"
+                                           decoration-warning="payment_state == 'partial'"
+                                           decoration-success="payment_state == 'paid'"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="หมายเหตุ (Notes)" name="notes">
+                            <field name="note" placeholder="หมายเหตุเพิ่มเติม..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─── Tree View ────────────────────────────────────────────── -->
+    <record id="view_billing_note_tree" model="ir.ui.view">
+        <field name="name">account.billing.note.tree</field>
+        <field name="model">account.billing.note</field>
+        <field name="arch" type="xml">
+            <tree string="ใบวางบิล (Billing Notes)"
+                  decoration-info="state == 'draft'"
+                  decoration-success="state == 'confirmed'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="date"/>
+                <field name="expected_payment_date"/>
+                <field name="invoice_count" string="จำนวน IV"/>
+                <field name="total_amount" sum="Total"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'confirmed'"
+                       decoration-primary="state == 'done'"
+                       decoration-danger="state == 'cancelled'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ─── Search View ──────────────────────────────────────────── -->
+    <record id="view_billing_note_search" model="ir.ui.view">
+        <field name="name">account.billing.note.search</field>
+        <field name="model">account.billing.note</field>
+        <field name="arch" type="xml">
+            <search string="ค้นหาใบวางบิล">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter string="ร่าง" name="draft"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter string="ยืนยันแล้ว" name="confirmed"
+                        domain="[('state', '=', 'confirmed')]"/>
+                <filter string="เสร็จสิ้น" name="done"
+                        domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="เดือนนี้" name="this_month"
+                        domain="[('date', '&gt;=', (context_today() - relativedelta(day=1)).strftime('%Y-%m-%d')),
+                                 ('date', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="จัดกลุ่มตาม">
+                    <filter string="ลูกค้า" name="group_partner"
+                            context="{'group_by': 'partner_id'}"/>
+                    <filter string="สถานะ" name="group_state"
+                            context="{'group_by': 'state'}"/>
+                    <filter string="เดือน" name="group_month"
+                            context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ─── Action ───────────────────────────────────────────────── -->
+    <record id="action_billing_note" model="ir.actions.act_window">
+        <field name="name">ใบวางบิล (Billing Notes)</field>
+        <field name="res_model">account.billing.note</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_billing_note_search"/>
+        <field name="context">{'default_date': context_today().strftime('%Y-%m-%d')}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                สร้างใบวางบิลใหม่
+            </p>
+            <p>
+                ใช้ใบวางบิลเพื่อรวบรวมใบแจ้งหนี้ที่ค้างชำระ แล้วส่งให้ลูกค้าเพื่อนัดรับชำระเงิน
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_purchase_outstanding_report_tree" model="ir.ui.view">
+        <field name="name">purchase.outstanding.report.tree</field>
+        <field name="model">purchase.outstanding.report</field>
+        <field name="arch" type="xml">
+            <tree string="รายงานค้างรับ (PO)" create="false" edit="false" delete="false">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="date_order"/>
+                <field name="date_planned"/>
+                <field name="qty_ordered" sum="รวมสั่ง"/>
+                <field name="qty_received" sum="รวมรับแล้ว"/>
+                <field name="qty_outstanding" sum="รวมค้างรับ"/>
+                <field name="product_uom"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_purchase_outstanding_report_search" model="ir.ui.view">
+        <field name="name">purchase.outstanding.report.search</field>
+        <field name="model">purchase.outstanding.report</field>
+        <field name="arch" type="xml">
+            <search string="รายงานค้างรับ (PO)">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <group expand="0" string="จัดกลุ่มตาม">
+                    <filter name="group_partner" string="ผู้ขาย" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_order" string="ใบสั่งซื้อ" context="{'group_by': 'order_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_purchase_outstanding_report" model="ir.actions.act_window">
+        <field name="name">รายงานค้างรับ (PO)</field>
+        <field name="res_model">purchase.outstanding.report</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="view_purchase_outstanding_report_search"/>
+    </record>
+
+    <menuitem id="menu_purchase_outstanding_report"
+              name="รายงานค้างรับ (PO)"
+              parent="purchase.purchase_report_main"
+              action="action_purchase_outstanding_report"
+              sequence="20"/>
+
+</odoo>

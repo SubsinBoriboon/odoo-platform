@@ -1,0 +1,35 @@
+[options]
+; ──────────────────────────────────────────────────
+; Odoo Community Server Configuration
+; ──────────────────────────────────────────────────
+
+; ─── Addons ───
+addons_path = /mnt/extra-addons,/mnt/oca-addons/account-financial-reporting,/mnt/oca-addons/account-reconcile,/mnt/oca-addons/account-financial-tools,/mnt/oca-addons/l10n-th,/mnt/oca-addons/reporting-engine,/mnt/oca-addons/server-ux,/mnt/oca-addons/server-tools,/mnt/oca-addons/mis-builder,/usr/lib/python3/dist-packages/odoo/addons
+
+; ─── Database ───
+db_host = db
+db_port = 5432
+db_user = odoo
+db_password = CHANGE_ME
+db_name = False
+db_maxconn = 64
+list_db = True
+
+; ─── Security ───
+admin_passwd = CHANGE_ME
+
+; ─── Server ───
+http_port = 8069
+proxy_mode = False
+without_demo = all
+workers = 0
+
+; ─── Logging ───
+log_level = info
+logfile = 
+
+; ─── Performance ───
+limit_memory_hard = 2684354560
+limit_memory_soft = 2147483648
+limit_time_cpu = 600
+limit_time_real = 1200

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- แปลชื่อเมนูของโมดูล OCA (account_financial_report, account_asset_management)
+         เป็นไทย — โมดูลเหล่านี้ยังไม่มีคำแปลไทยสมบูรณ์ (i18n/th.po ว่างเปล่า)
+         ใช้ noupdate="0" (ค่าเริ่มต้น) เพื่อให้เขียนทับชื่อเมนูเดิมได้ตอนอัปเกรด -->
+
+    <record id="account_financial_report.menu_oca_reports" model="ir.ui.menu">
+        <field name="name">รายงานบัญชี (OCA)</field>
+    </record>
+    <record id="account_financial_report.menu_general_ledger_wizard" model="ir.ui.menu">
+        <field name="name">บัญชีแยกประเภททั่วไป (General Ledger)</field>
+    </record>
+    <record id="account_financial_report.menu_journal_ledger_wizard" model="ir.ui.menu">
+        <field name="name">สมุดรายวันแยกประเภท (Journal Ledger)</field>
+    </record>
+    <record id="account_financial_report.menu_trial_balance_wizard" model="ir.ui.menu">
+        <field name="name">งบทดลอง (Trial Balance)</field>
+    </record>
+    <record id="account_financial_report.menu_open_items_wizard" model="ir.ui.menu">
+        <field name="name">รายการค้างชำระ (Open Items)</field>
+    </record>
+    <record id="account_financial_report.menu_aged_partner_balance_wizard" model="ir.ui.menu">
+        <field name="name">อายุหนี้ลูกหนี้-เจ้าหนี้ (Aged Partner Balance)</field>
+    </record>
+    <record id="account_financial_report.menu_vat_report_wizard" model="ir.ui.menu">
+        <field name="name">รายงานภาษีมูลค่าเพิ่ม (VAT Report)</field>
+    </record>
+
+    <record id="account_asset_management.account_asset_report_menu" model="ir.ui.menu">
+        <field name="name">สินทรัพย์ถาวร (Financial Assets)</field>
+    </record>
+    <record id="account_asset_management.menu_action_account_asset_report" model="ir.ui.menu">
+        <field name="name">วิเคราะห์สินทรัพย์ถาวร (Assets Analysis)</field>
+    </record>
+    <record id="account_asset_management.wiz_account_asset_report_menu" model="ir.ui.menu">
+        <field name="name">รายงานสินทรัพย์ถาวร (Financial Assets Report)</field>
+    </record>
+</odoo>

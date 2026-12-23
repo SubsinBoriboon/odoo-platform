@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- แปลป้ายชื่อฟิลด์ในหน้าต่าง (wizard) ของรายงาน OCA
+         (account_financial_report) เป็นไทย — เหตุผลเดียวกับหน้าสินทรัพย์:
+         ไฟล์แปลไทยของโมดูลนี้ยังไม่มีคำแปล (msgstr ว่างเปล่า)
+
+         หมายเหตุ: หัวข้อกลุ่ม/แท็บ (เช่น "Filter accounts", "Periods",
+         "Options") ไม่สามารถแปลผ่านวิธีนี้ได้ เพราะ Odoo ห้ามใช้
+         attribute "string" เป็นตัวเลือกหา element ในการสืบทอด View
+         (ทั้งเลือกตรงและผ่าน xpath) — แปลได้เฉพาะฟิลด์ (เลือกด้วย name)
+         และปุ่ม (เลือกด้วย name/special) เท่านั้น -->
+
+    <!-- ═══════ General Ledger ═══════ -->
+    <record id="general_ledger_wizard_th_labels" model="ir.ui.view">
+        <field name="name">general.ledger.wizard.th.labels</field>
+        <field name="model">general.ledger.report.wizard</field>
+        <field name="inherit_id" ref="account_financial_report.general_ledger_wizard"/>
+        <field name="arch" type="xml">
+            <field name="company_id" position="attributes"><attribute name="string">บริษัท</attribute></field>
+            <field name="date_range_id" position="attributes"><attribute name="string">ช่วงวันที่</attribute></field>
+            <field name="date_from" position="attributes"><attribute name="string">วันที่เริ่มต้น</attribute></field>
+            <field name="date_to" position="attributes"><attribute name="string">วันที่สิ้นสุด</attribute></field>
+            <field name="target_move" position="attributes"><attribute name="string">รายการเป้าหมาย</attribute></field>
+            <field name="grouped_by" position="attributes"><attribute name="string">จัดกลุ่มตาม</attribute></field>
+            <field name="centralize" position="attributes"><attribute name="string">รวมศูนย์รายการ</attribute></field>
+            <field name="foreign_currency" position="attributes"><attribute name="string">แสดงสกุลเงินต่างประเทศ</attribute></field>
+            <field name="show_cost_center" position="attributes"><attribute name="string">แสดงศูนย์ต้นทุน</attribute></field>
+            <field name="label_text_limit" position="attributes"><attribute name="string">จำกัดความยาวข้อความ</attribute></field>
+            <field name="receivable_accounts_only" position="attributes"><attribute name="string">เฉพาะบัญชีลูกหนี้</attribute></field>
+            <field name="payable_accounts_only" position="attributes"><attribute name="string">เฉพาะบัญชีเจ้าหนี้</attribute></field>
+            <button name="button_export_html" position="attributes"><attribute name="string">ดูรายงาน</attribute></button>
+            <button name="button_export_pdf" position="attributes"><attribute name="string">ส่งออก PDF</attribute></button>
+            <button name="button_export_xlsx" position="attributes"><attribute name="string">ส่งออก XLSX</attribute></button>
+            <button special="cancel" position="attributes"><attribute name="string">ยกเลิก</attribute></button>
+        </field>
+    </record>
+
+    <!-- ═══════ Trial Balance ═══════ -->
+    <record id="trial_balance_wizard_th_labels" model="ir.ui.view">
+        <field name="name">trial.balance.wizard.th.labels</field>
+        <field name="model">trial.balance.report.wizard</field>
+        <field name="inherit_id" ref="account_financial_report.trial_balance_wizard"/>
+        <field name="arch" type="xml">
+            <field name="company_id" position="attributes"><attribute name="string">บริษัท</attribute></field>
+            <field name="date_range_id" position="attributes"><attribute name="string">ช่วงวันที่</attribute></field>
+            <field name="date_from" position="attributes"><attribute name="string">วันที่เริ่มต้น</attribute></field>
+            <field name="date_to" position="attributes"><attribute name="string">วันที่สิ้นสุด</attribute></field>
+            <field name="target_move" position="attributes"><attribute name="string">รายการเป้าหมาย</attribute></field>
+            <field name="grouped_by" position="attributes"><attribute name="string">จัดกลุ่มตาม</attribute></field>
+            <field name="foreign_currency" position="attributes"><attribute name="string">แสดงสกุลเงินต่างประเทศ</attribute></field>
+            <field name="show_partner_details" position="attributes"><attribute name="string">แสดงรายละเอียดคู่ค้า</attribute></field>
+            <field name="receivable_accounts_only" position="attributes"><attribute name="string">เฉพาะบัญชีลูกหนี้</attribute></field>
+            <field name="payable_accounts_only" position="attributes"><attribute name="string">เฉพาะบัญชีเจ้าหนี้</attribute></field>
+            <button name="button_export_html" position="attributes"><attribute name="string">ดูรายงาน</attribute></button>
+            <button name="button_export_pdf" position="attributes"><attribute name="string">ส่งออก PDF</attribute></button>
+            <button name="button_export_xlsx" position="attributes"><attribute name="string">ส่งออก XLSX</attribute></button>
+            <button special="cancel" position="attributes"><attribute name="string">ยกเลิก</attribute></button>
+        </field>
+    </record>
+
+    <!-- ═══════ Aged Partner Balance ═══════ -->
+    <record id="aged_partner_balance_wizard_th_labels" model="ir.ui.view">
+        <field name="name">aged.partner.balance.wizard.th.labels</field>
+        <field name="model">aged.partner.balance.report.wizard</field>
+        <field name="inherit_id" ref="account_financial_report.aged_partner_balance_wizard"/>
+        <field name="arch" type="xml">
+            <field name="company_id" position="attributes"><attribute name="string">บริษัท</attribute></field>
+            <field name="date_at" position="attributes"><attribute name="string">ณ วันที่</attribute></field>
+            <field name="date_from" position="attributes"><attribute name="string">วันที่เริ่มต้น</attribute></field>
+            <field name="target_move" position="attributes"><attribute name="string">รายการเป้าหมาย</attribute></field>
+            <field name="show_move_line_details" position="attributes"><attribute name="string">แสดงรายละเอียดรายการ</attribute></field>
+            <field name="age_partner_config_id" position="attributes"><attribute name="string">รูปแบบช่วงอายุหนี้</attribute></field>
+            <field name="receivable_accounts_only" position="attributes"><attribute name="string">เฉพาะบัญชีลูกหนี้</attribute></field>
+            <field name="payable_accounts_only" position="attributes"><attribute name="string">เฉพาะบัญชีเจ้าหนี้</attribute></field>
+            <button name="button_export_html" position="attributes"><attribute name="string">ดูรายงาน</attribute></button>
+            <button name="button_export_pdf" position="attributes"><attribute name="string">ส่งออก PDF</attribute></button>
+            <button name="button_export_xlsx" position="attributes"><attribute name="string">ส่งออก XLSX</attribute></button>
+            <button special="cancel" position="attributes"><attribute name="string">ยกเลิก</attribute></button>
+        </field>
+    </record>
+
+    <!-- ═══════ Open Items ═══════ -->
+    <record id="open_items_wizard_th_labels" model="ir.ui.view">
+        <field name="name">open.items.wizard.th.labels</field>
+        <field name="model">open.items.report.wizard</field>
+        <field name="inherit_id" ref="account_financial_report.open_items_wizard"/>
+        <field name="arch" type="xml">
+            <field name="company_id" position="attributes"><attribute name="string">บริษัท</attribute></field>
+            <field name="date_at" position="attributes"><attribute name="string">ณ วันที่</attribute></field>
+            <field name="date_from" position="attributes"><attribute name="string">วันที่เริ่มต้น</attribute></field>
+            <field name="target_move" position="attributes"><attribute name="string">รายการเป้าหมาย</attribute></field>
+            <field name="show_partner_details" position="attributes"><attribute name="string">แสดงรายละเอียดคู่ค้า</attribute></field>
+            <field name="grouped_by" position="attributes"><attribute name="string">จัดกลุ่มตาม</attribute></field>
+            <field name="foreign_currency" position="attributes"><attribute name="string">แสดงสกุลเงินต่างประเทศ</attribute></field>
+            <field name="label_text_limit" position="attributes"><attribute name="string">จำกัดความยาวข้อความ</attribute></field>
+            <field name="receivable_accounts_only" position="attributes"><attribute name="string">เฉพาะบัญชีลูกหนี้</attribute></field>
+            <field name="payable_accounts_only" position="attributes"><attribute name="string">เฉพาะบัญชีเจ้าหนี้</attribute></field>
+            <button name="button_export_html" position="attributes"><attribute name="string">ดูรายงาน</attribute></button>
+            <button name="button_export_pdf" position="attributes"><attribute name="string">ส่งออก PDF</attribute></button>
+            <button name="button_export_xlsx" position="attributes"><attribute name="string">ส่งออก XLSX</attribute></button>
+            <button special="cancel" position="attributes"><attribute name="string">ยกเลิก</attribute></button>
+        </field>
+    </record>
+
+    <!-- ═══════ Journal Ledger ═══════ -->
+    <record id="journal_ledger_wizard_th_labels" model="ir.ui.view">
+        <field name="name">journal.ledger.wizard.th.labels</field>
+        <field name="model">journal.ledger.report.wizard</field>
+        <field name="inherit_id" ref="account_financial_report.journal_ledger_wizard"/>
+        <field name="arch" type="xml">
+            <field name="company_id" position="attributes"><attribute name="string">บริษัท</attribute></field>
+            <field name="date_range_id" position="attributes"><attribute name="string">ช่วงวันที่</attribute></field>
+            <field name="date_from" position="attributes"><attribute name="string">วันที่เริ่มต้น</attribute></field>
+            <field name="date_to" position="attributes"><attribute name="string">วันที่สิ้นสุด</attribute></field>
+            <field name="move_target" position="attributes"><attribute name="string">รายการเป้าหมาย</attribute></field>
+            <field name="sort_option" position="attributes"><attribute name="string">เรียงลำดับตาม</attribute></field>
+            <field name="group_option" position="attributes"><attribute name="string">จัดกลุ่มตาม</attribute></field>
+            <field name="foreign_currency" position="attributes"><attribute name="string">แสดงสกุลเงินต่างประเทศ</attribute></field>
+            <field name="with_account_name" position="attributes"><attribute name="string">แสดงชื่อบัญชี</attribute></field>
+            <field name="with_auto_sequence" position="attributes"><attribute name="string">แสดงลำดับอัตโนมัติ</attribute></field>
+            <field name="label_text_limit" position="attributes"><attribute name="string">จำกัดความยาวข้อความ</attribute></field>
+            <field name="journal_ids" position="attributes"><attribute name="string">สมุดรายวัน</attribute></field>
+            <button name="button_export_html" position="attributes"><attribute name="string">ดูรายงาน</attribute></button>
+            <button name="button_export_pdf" position="attributes"><attribute name="string">ส่งออก PDF</attribute></button>
+            <button name="button_export_xlsx" position="attributes"><attribute name="string">ส่งออก XLSX</attribute></button>
+            <button special="cancel" position="attributes"><attribute name="string">ยกเลิก</attribute></button>
+        </field>
+    </record>
+
+    <!-- ═══════ VAT Report ═══════ -->
+    <record id="vat_report_wizard_th_labels" model="ir.ui.view">
+        <field name="name">vat.report.wizard.th.labels</field>
+        <field name="model">vat.report.wizard</field>
+        <field name="inherit_id" ref="account_financial_report.vat_report_wizard"/>
+        <field name="arch" type="xml">
+            <field name="company_id" position="attributes"><attribute name="string">บริษัท</attribute></field>
+            <field name="date_range_id" position="attributes"><attribute name="string">ช่วงวันที่</attribute></field>
+            <field name="date_from" position="attributes"><attribute name="string">วันที่เริ่มต้น</attribute></field>
+            <field name="date_to" position="attributes"><attribute name="string">วันที่สิ้นสุด</attribute></field>
+            <field name="target_move" position="attributes"><attribute name="string">รายการเป้าหมาย</attribute></field>
+            <field name="based_on" position="attributes"><attribute name="string">อิงตาม</attribute></field>
+            <field name="tax_detail" position="attributes"><attribute name="string">แสดงรายละเอียดภาษี</attribute></field>
+            <button name="button_export_html" position="attributes"><attribute name="string">ดูรายงาน</attribute></button>
+            <button name="button_export_pdf" position="attributes"><attribute name="string">ส่งออก PDF</attribute></button>
+            <button name="button_export_xlsx" position="attributes"><attribute name="string">ส่งออก XLSX</attribute></button>
+            <button special="cancel" position="attributes"><attribute name="string">ยกเลิก</attribute></button>
+        </field>
+    </record>
+</odoo>

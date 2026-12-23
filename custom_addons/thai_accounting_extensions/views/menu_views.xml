@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         Thai Accounting Extensions — Menus
+         Integrated under account.menu_finance (บัญชี top-level)
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- ─── Billing Note Menu ────────────────────────────────────── -->
+    <menuitem
+        id="menu_billing_note"
+        name="ใบวางบิล (Billing Notes)"
+        parent="account.menu_finance"
+        action="action_billing_note"
+        sequence="45"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <!-- ─── Cheque Register Menus ────────────────────────────────── -->
+    <menuitem
+        id="menu_cheque_root"
+        name="ทะเบียนเช็ค (Cheques)"
+        parent="account.menu_finance"
+        sequence="55"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_cheque_all"
+        name="เช็คทั้งหมด (All Cheques)"
+        parent="menu_cheque_root"
+        action="action_cheque_all"
+        sequence="10"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_cheque_inbound"
+        name="เช็ครับ (Inbound)"
+        parent="menu_cheque_root"
+        action="action_cheque_inbound"
+        sequence="20"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+    <menuitem
+        id="menu_cheque_outbound"
+        name="เช็คจ่าย (Outbound)"
+        parent="menu_cheque_root"
+        action="action_cheque_outbound"
+        sequence="30"
+        groups="account.group_account_user,account.group_account_manager"
+    />
+
+</odoo>

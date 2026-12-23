@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_account_wht_report_list" model="ir.ui.view">
+        <field name="name">account.wht.report.list</field>
+        <field name="model">account.wht.report</field>
+        <field name="arch" type="xml">
+            <tree string="สรุปภาษีหัก ณ ที่จ่าย" create="false" edit="false" delete="false">
+                <field name="wht_date" string="วันที่"/>
+                <field name="doc_name" string="เลขที่เอกสาร"/>
+                <field name="source_model" string="ที่มา"/>
+                <field name="partner_id" string="ผู้จำหน่าย"/>
+                <field name="partner_vat" string="เลขประจำตัวผู้เสียภาษี"/>
+                <field name="wht_pnd_type" string="แบบยื่น"/>
+                <field name="wht_income_type" string="ประเภทเงินได้"/>
+                <field name="wht_tax_id" string="อัตราภาษี"/>
+                <field name="wht_base_amount" string="ฐานภาษี" sum="รวมฐานภาษี"/>
+                <field name="wht_amount" string="จำนวนภาษีหัก" sum="รวมภาษีหัก"/>
+                <field name="wht_reference" string="เลขที่หนังสือรับรอง"/>
+                <field name="company_currency_id" column_invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_account_wht_report_search" model="ir.ui.view">
+        <field name="name">account.wht.report.search</field>
+        <field name="model">account.wht.report</field>
+        <field name="arch" type="xml">
+            <search string="ค้นหาสรุปภาษีหัก ณ ที่จ่าย">
+                <field name="doc_name" string="เลขที่เอกสาร"/>
+                <field name="partner_id" string="ผู้จำหน่าย"/>
+                <field name="wht_reference" string="เลขที่หนังสือรับรอง"/>
+                <filter string="เดือนนี้" name="filter_this_month"
+                        domain="[('wht_date', '&gt;=', context_today().strftime('%Y-%m-01'))]"/>
+                <separator/>
+                <filter string="ภ.ง.ด. 1" name="filter_pnd1" domain="[('wht_pnd_type', '=', 'pnd1')]"/>
+                <filter string="ภ.ง.ด. 3" name="filter_pnd3" domain="[('wht_pnd_type', '=', 'pnd3')]"/>
+                <filter string="ภ.ง.ด. 53" name="filter_pnd53" domain="[('wht_pnd_type', '=', 'pnd53')]"/>
+                <group expand="0" string="จัดกลุ่มตาม">
+                    <filter string="แบบยื่น" name="groupby_pnd" context="{'group_by': 'wht_pnd_type'}"/>
+                    <filter string="เดือน" name="groupby_month" context="{'group_by': 'wht_date:month'}"/>
+                    <filter string="ผู้จำหน่าย" name="groupby_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_account_wht_report" model="ir.actions.act_window">
+        <field name="name">สรุปภาษีหัก ณ ที่จ่าย</field>
+        <field name="res_model">account.wht.report</field>
+        <field name="view_mode">tree</field>
+        <field name="search_view_id" ref="view_account_wht_report_search"/>
+        <field name="context">{'search_default_filter_this_month': 1, 'search_default_groupby_pnd': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">ยังไม่มีรายการหัก ณ ที่จ่ายในช่วงที่เลือก</p>
+            <p>
+                รายงานนี้รวบรวมภาษีหัก ณ ที่จ่ายจากทั้งการชำระเงินและเช็คจ่ายที่กรอก WHT
+                ไว้ทุกใบ แยกตามแบบยื่น (ภ.ง.ด.1 / ภ.ง.ด.3 / ภ.ง.ด.53) ใช้ประกอบการยื่นแบบรายเดือน
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_account_wht_report"
+              name="สรุปภาษีหัก ณ ที่จ่าย"
+              parent="account.menu_finance_reports"
+              action="action_account_wht_report"
+              sequence="57"/>
+
+</odoo>

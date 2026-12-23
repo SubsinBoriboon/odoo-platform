@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP Executive Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --navy:#1b1b3a; --purple:#714b67; --violet:#5b4b8a; --teal:#00a09d; --amber:#f2a33a;
+  --rose:#e0566b; --blue:#3a7bd5; --ink:#24243e; --muted:#6b6b85; --line:#e4e2ee; --bg:#f6f5fb; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Prompt',sans-serif;background:#2b2b3d;color:var(--ink);padding:24px 0}
+.slide-page{
+  width:1280px;height:720px;margin:0 auto 24px;position:relative;overflow:hidden;
+  background:var(--white);display:flex;flex-direction:column;
+  box-shadow:0 8px 30px rgba(0,0,0,.35);page-break-after:always;
+}
+.slide-page.dark{background:linear-gradient(135deg,#1b1b3a 0%,#3b2a5e 55%,#714b67 100%);color:#fff}
+.hd{padding:34px 56px 0;display:flex;align-items:flex-start;justify-content:space-between}
+.hd .tag{font-size:13px;font-weight:600;letter-spacing:2px;color:var(--teal);text-transform:uppercase}
+.hd h2{font-size:34px;font-weight:700;color:var(--navy);margin-top:2px;line-height:1.25}
+.hd .ico{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,var(--purple),var(--violet));color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none}
+.hd p.sub{font-size:16px;color:var(--muted);margin-top:4px;font-weight:300}
+.bd{flex:1;padding:22px 56px 0;display:flex;flex-direction:column;gap:18px;min-height:0}
+.ft{height:44px;padding:0 56px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);border-top:1px solid var(--line);flex:none}
+.ft b{color:var(--purple)}
+.dark .ft{border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.6)}
+
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0}
+.node{flex:1;background:var(--bg);border:1.5px solid var(--line);border-top:5px solid var(--c,var(--purple));border-radius:14px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.node i{font-size:24px;color:var(--c,var(--purple))}
+.node h4{font-size:16px;font-weight:600;line-height:1.25}
+.node small{font-size:12px;color:var(--muted);font-weight:300;line-height:1.35}
+.node .code{font-size:11px;font-weight:600;background:var(--c,var(--purple));color:#fff;border-radius:20px;padding:1px 10px}
+.arr{width:34px;flex:none;display:flex;align-items:center;justify-content:center}
+.arr svg{width:30px;height:24px;stroke:var(--muted);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--white);border:1.5px solid var(--line);border-left:5px solid var(--c,var(--purple));border-radius:12px;padding:14px 18px;box-shadow:0 2px 8px rgba(40,30,80,.05)}
+.card h3{font-size:17px;font-weight:600;display:flex;align-items:center;gap:10px;color:var(--navy)}
+.card h3 i{color:var(--c,var(--purple));width:22px;text-align:center}
+.card p{font-size:14px;color:#4a4a63;margin-top:5px;line-height:1.5;font-weight:300}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:3px 12px;border-radius:20px;background:#ece8f5;color:var(--violet);margin:3px 4px 0 0}
+.chip i{margin-right:5px}
+.callout{background:linear-gradient(90deg,#f1ecf7,#e8f6f6);border-radius:12px;padding:12px 20px;font-size:15px;display:flex;align-items:center;gap:14px;color:var(--navy)}
+.callout i{font-size:22px;color:var(--teal)}
+.callout b{color:var(--purple)}
+
+/* cover */
+.cover{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 90px;position:relative}
+.cover .kicker{font-size:16px;letter-spacing:4px;color:#9fe6e4;font-weight:500}
+.cover h1{font-size:64px;font-weight:700;line-height:1.2;margin:14px 0 12px}
+.cover p{font-size:22px;font-weight:300;color:rgba(255,255,255,.8);max-width:760px}
+.cover .orb{position:absolute;right:-120px;top:-100px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(0,160,157,.45),transparent 70%)}
+.cover .orb2{position:absolute;right:80px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,163,58,.3),transparent 70%)}
+.cover .pills{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.cover .pills span{border:1px solid rgba(255,255,255,.35);border-radius:30px;padding:6px 18px;font-size:15px;background:rgba(255,255,255,.08)}
+.cover .pills i{margin-right:8px;color:#9fe6e4}
+
+/* module map */
+.mod{border-radius:16px;padding:20px 16px;color:#fff;display:flex;flex-direction:column;gap:8px;min-height:300px;background:linear-gradient(160deg,var(--c),var(--c2))}
+.mod .n{font-size:13px;opacity:.8;font-weight:500}
+.mod i{font-size:34px;margin:6px 0}
+.mod h3{font-size:19px;font-weight:600;line-height:1.3}
+.mod ul{list-style:none;font-size:13px;font-weight:300;line-height:1.7;margin-top:auto}
+.mod li::before{content:"✓ ";font-weight:600}
+
+/* bundle diagram */
+.bundle{display:flex;align-items:center;justify-content:center;gap:0}
+.bundle .parent{width:230px;background:linear-gradient(135deg,var(--purple),var(--violet));color:#fff;border-radius:16px;padding:20px;text-align:center}
+.bundle .parent i{font-size:34px}.bundle .parent h4{font-size:19px;margin-top:6px}.bundle .parent small{font-weight:300;font-size:13px;opacity:.85}
+.bundle .kids{display:flex;flex-direction:column;gap:10px}
+.bundle .kid{width:240px;background:var(--bg);border:1.5px solid var(--line);border-left:5px solid var(--teal);border-radius:10px;padding:8px 14px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.bundle .kid b{color:var(--teal);font-weight:600}
+.bundle svg.fan{width:90px;height:190px}
+
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{background:var(--navy);color:#fff;text-align:left;padding:8px 14px;font-weight:500}
+table.t td{padding:8px 14px;border-bottom:1px solid var(--line)}
+table.t tr:nth-child(even) td{background:var(--bg)}
+
+@media print{body{background:none;padding:0}.slide-page{margin:0;box-shadow:none}@page{size:1280px 720px;margin:0}}
+</style>
+</head>
+<body>
+
+<!-- reusable arrow -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="arrow" viewBox="0 0 30 24"><path d="M2 12H26M18 4l8 8-8 8"/></symbol>
+</defs></svg>
+
+<!-- ============ 1. COVER ============ -->
+<section class="slide-page dark">
+  <div class="cover">
+    <div class="orb"></div><div class="orb2"></div>
+    <div class="kicker">ENTERPRISE RESOURCE PLANNING</div>
+    <h1 contenteditable="true">ระบบ ERP แบบบูรณาการ<br>จัดซื้อ · ขาย · คลัง · บัญชี · รายงาน</h1>
+    <p contenteditable="true">ภาพรวมฟีเจอร์ที่เชื่อมทุกกระบวนการธุรกิจ ตั้งแต่ใบขอซื้อจนถึงงบการเงิน ในแพลตฟอร์มเดียว</p>
+    <div class="pills">
+      <span><i class="fa-solid fa-cart-shopping"></i>Procurement</span>
+      <span><i class="fa-solid fa-handshake"></i>Sales</span>
+      <span><i class="fa-solid fa-warehouse"></i>Inventory</span>
+      <span><i class="fa-solid fa-scale-balanced"></i>Accounting</span>
+      <span><i class="fa-solid fa-chart-line"></i>Reports</span>
+    </div>
+  </div>
+  <div class="ft"><span>Executive Presentation</span><span>1 / 11</span></div>
+</section>
+
+<!-- ============ 2. MODULE MAP ============ -->
+<section class="slide-page">
+  <div class="hd"><div><div class="tag">Overview</div><h2 contenteditable="true">5 โมดูลหลัก เชื่อมข้อมูลเดียวกันทั้งองค์กร</h2><p class="sub">ทุกเอกสารเชื่อมโยงกัน ลดการคีย์ซ้ำและข้อมูลคลาดเคลื่อน</p></div><div class="ico"><i class="fa-solid fa-diagram-project"></i></div></div>
+  <div class="bd">
+    <div class="grid g5">
+      <div class="mod" style="--c:#714b67;--c2:#9b6a8c"><span class="n">MODULE 1</span><i class="fa-solid fa-cart-shopping"></i><h3>ระบบงานจัดซื้อ</h3><ul><li>PR / PO</li><li>รับสินค้า + ตั้งหนี้</li><li>คืนสินค้า / ใบลดหนี้</li><li>จ่ายชำระ</li></ul></div>
+      <div class="mod" style="--c:#00807e;--c2:#2cc0bd"><span class="n">MODULE 2</span><i class="fa-solid fa-handshake"></i><h3>ระบบงานขาย</h3><ul><li>ใบเสนอราคา / SO</li><li>ใบส่งสินค้าชั่วคราว</li><li>ใบกำกับภาษี</li><li>รับชำระ</li></ul></div>
+      <div class="mod" style="--c:#3a5fb0;--c2:#5f94e8"><span class="n">MODULE 3</span><i class="fa-solid fa-warehouse"></i><h3>สินค้าคงคลัง</h3><ul><li>รับ / จ่าย / โอนย้าย</li><li>ปรับปรุงจากตรวจนับ</li><li>สินค้าชุด (BOM)</li><li>รายงานค้างจอง</li></ul></div>
+      <div class="mod" style="--c:#c77a14;--c2:#f2a33a"><span class="n">MODULE 4</span><i class="fa-solid fa-scale-balanced"></i><h3>บัญชีและการเงิน</h3><ul><li>ผังบัญชี / สมุดรายวัน</li><li>กระทบยอดธนาคาร</li><li>Multi-Currency</li><li>งบการเงิน</li></ul></div>
+      <div class="mod" style="--c:#b8384d;--c2:#ec7b8c"><span class="n">MODULE 5</span><i class="fa-solid fa-chart-line"></i><h3>รายงานและเอกสาร</h3><ul><li>รายงานเชิงวิเคราะห์</li><li>Stock Movement</li><li>แนบไฟล์ทุกเอกสาร</li></ul></div>
+    </div>
+  </div>
+  <div class="ft"><span><b>ERP</b> Executive Presentation</span><span>2 / 11</span></div>
+</section>
+
+<!-- ============ 3. PROCUREMENT FLOW ============ -->
+<section class="slide-page">
+  <div class="hd"><div><div class="tag">1.1 Procurement Flow</div><h2 contenteditable="true">กระบวนการจัดซื้อ ตั้งแต่ขอซื้อจนปิดหนี้</h2><p class="sub">เอกสารต่อเนื่องอัตโนมัติ ตั้งหนี้ทันทีที่รับสินค้า</p></div><div class="ico"><i class="fa-solid fa-cart-shopping"></i></div></div>
+  <div class="bd">
+    <div class="flow" style="margin-top:8px">
+      <div class="node" style="--c:#714b67"><span class="code">PR</span><i class="fa-solid fa-file-pen"></i><h4>ใบขอซื้อ</h4><small>สร้างได้โดยยังไม่ต้องระบุผู้ขาย</small></div>
+      <div class="arr"><svg><use href="#arrow"/></svg></div>
+      <div class="node" style="--c:#5b4b8a"><span class="code">PO</span><i class="fa-solid fa-file-invoice"></i><h4>ใบสั่งซื้อ</h4><small>สร้างจาก PR อัตโนมัติ หรือสร้างใหม่ พร้อมสินค้ารอรับ</small></div>
+      <div class="arr"><svg><use href="#arrow"/></svg></div>
+      <div class="node" style="--c:#3a7bd5"><span class="code">RR + AP</span><i class="fa-solid fa-truck-ramp-box"></i><h4>รับสินค้า / ตั้งหนี้</h4><small>รับเข้าคลัง และสร้างเจ้าหนี้อัตโนมัติ</small></div>
+      <div class="arr"><svg><use href="#arrow"/></svg></div>
+      <div class="node" style="--c:#e0566b"><span class="code">RETURN</span><i class="fa-solid fa-rotate-left"></i><h4>ส่งคืน / ใบลดหนี้</h4><small>ส่งคืนผู้จำหน่าย และออกใบลดหนี้</small></div>
+      <div class="arr"><svg><use href="#arrow"/></svg></div>
+      <div class="node" style="--c:#00a09d"><span class="code">PAYMENT</span><i class="fa-solid fa-money-check-dollar"></i><h4>จ่ายชำระเงิน</h4><small>ปิดหนี้พร้อมหัก ณ ที่จ่าย และภาษีซื้อ</small></div>
+    </div>
+    <div class="grid g2">
+      <div class="card" style="--c:#00a09d"><h3><i class="fa-solid fa-wallet"></i>ช่องทางการจ่ายชำระ</h3>
+        <span class="chip"><i class="fa-solid fa-money-bill"></i>เงินสด</span><span class="chip"><i class="fa-solid fa-building-columns"></i>เงินโอน</span><span class="chip"><i class="fa-solid fa-money-check"></i>เช็คจ่าย</span>
+        <p>รองรับการจัดการภาษีหัก ณ ที่จ่ายและภาษีซื้อในขั้นตอนเดียว</p></div>
+      <div class="card" style="--c:#f2a33a"><h3><i class="fa-solid fa-hand-holding-dollar"></i>การรับมัดจำ</h3>
+        <p>อ้างอิงเอกสารจ่ายเงินมัดจำล่วงหน้า <b>มากกว่า 1 ใบ</b> ในคำสั่งซื้อเดียว</p></div>
+    </div>
+    <div class="callout"><i class="fa-solid fa-bolt"></i><div><b>จุดเด่น:</b> ไม่ต้องรู้ผู้ขายก็ขอซื้อได้ → ฝ่ายจัดซื้อเลือกผู้ขายภายหลังตอนออก PO</div></div>
+  </div>
+  <div class="ft"><span><b>ERP</b> Executive Presentation</span><span>3 / 11</span></div>
+</section>
+
+<!-- ============ 4. PROCUREMENT DETAIL ============ -->
+<section class="slide-page">
+  <div class="hd"><div><div class="tag">1.1 Procurement · Key Capabilities</div><h2 contenteditable="true">ความสามารถเด่นของงานจัดซื้อ</h2><p class="sub">ยืดหยุ่นในการทำงานจริง ควบคุมได้ทุกขั้นตอน</p></div><div class="ico"><i class="fa-solid fa-list-check"></i></div></div>
+  <div class="bd">
+    <div class="grid g3" style="grid-template-rows:1fr 1fr;flex:1;padding-bottom:6px">
+      <div class="card" style="--c:#714b67"><h3><i class="fa-solid fa-file-pen"></i>ใบขอซื้อ (PR)</h3><p>เริ่มต้นได้ทันทีโดยไม่ต้องระบุ Vendor ลดคอขวดในหน้างาน และให้จัดซื้อเปรียบเทียบผู้ขายภายหลัง</p></div>
+      <div class="card" style="--c:#5b4b8a"><h3><i class="fa-solid fa-file-invoice"></i>ใบสั่งซื้อ (PO)</h3><p>สร้างจาก PR อัตโนมัติ หรือสร้างใหม่ได้ พร้อมเชื่อมข้อมูลสินค้ารอรับ ติดตามยอดค้างรับได้ชัดเจน</p></div>
+      <div class="card" style="--c:#3a7bd5"><h3><i class="fa-solid fa-truck-ramp-box"></i>รับสินค้า (RR) + ตั้งหนี้</h3><p>รับสินค้าเข้าคลัง พร้อมสร้างรายการตั้งหนี้ (Account Payable) โดยอัตโนมัติ ไม่ต้องคีย์ซ้ำ</p></div>
+      <div class="card" style="--c:#e0566b"><h3><i class="fa-solid fa-rotate-left"></i>ส่งคืน / ใบลดหนี้</h3><p>รองรับกระบวนการส่งคืนสินค้าให้ผู้จำหน่าย และออกใบลดหนี้ เพื่อปรับยอดเจ้าหนี้ถูกต้อง</p></div>
+      <div class="card" style="--c:#00a09d"><h3><i class="fa-solid fa-money-check-dollar"></i>จ่ายชำระเงิน</h3><p>เงินสด เงินโอน เช็คจ่าย พร้อมจัดการหัก ณ ที่จ่ายและภาษีซื้อ ปิดหนี้ครบในหน้าจอเดียว</p></div>
+      <div class="card" style="--c:#f2a33a"><h3><i class="fa-solid fa-hand-holding-dollar"></i>มัดจำหลายใบ</h3><p>อ้างอิงเอกสารจ่ายเงินมัดจำล่วงหน้าได้มากกว่า 1 ใบ ในคำสั่งซื้อเดียว</p></div>
+    </div>
+  </div>
+  <div class="ft"><span><b>ERP</b> Executive Presentation</span><span>4 / 11</span></div>
+</section>
+
+<!-- ============ 5. SALES FLOW ============ -->
+<section class="slide-page">
+  <div class="hd"><div><div class="tag">1.2 Sales Flow</div><h2 contenteditable="true">กระบวนการขาย ตั้งแต่เสนอราคาจนรับเงิน</h2><p class="sub">ออกใบกำกับภาษีและภาษีขายจากการส่งมอบสินค้าโดยตรง</p></div><div class="ico"><i class="fa-solid fa-handshake"></i></div></div>
+  <div class="bd">
+    <div class="flow" style="margin-top:8px">
+      <div class="node" style="--c:#00807e"><span class="code">QT</span><i class="fa-solid fa-file-lines"></i><h4>ใบเสนอราคา</h4><small>เสนอราคาลูกค้า</small></div>
+      <div class="arr"><svg><use href="#arrow"/></svg></div>
+      <div class="node" style="--c:#3a7bd5"><span class="code">SO</span><i class="fa-solid fa-file-signature"></i><h4>ใบสั่งขาย</h4><small>แปลงจากใบเสนอราคา</small></div>
+      <div class="arr"><svg><use href="#arrow"/></svg></div>
+      <div class="node" style="--c:#5b4b8a"><span class="code">DELIVERY</span><i class="fa-solid fa-truck-fast"></i><h4>ใบส่งสินค้าชั่วคราว / ใบเบิก</h4><small>ใช้แบบฟอร์มอ้างอิงจาก SO</small></div>
+      <div class="arr"><svg><use href="#arrow"/></svg></div>
+      <div class="node" style="--c:#c77a14"><span class="code">INVOICE</span><i class="fa-solid fa-file-invoice-dollar"></i><h4>ใบกำกับภาษี / ใบแจ้งหนี้</h4><small>ออกพร้อมภาษีขาย</small></div>
+      <div class="arr"><svg><use href="#arrow"/></svg></div>
+      <div class="node" style="--c:#e0566b"><span class="code">RETURN</span><i class="fa-solid fa-rotate-left"></i><h4>รับคืน / ใบลดหนี้</h4><small>รับคืนจากลูกค้า</small></div>
+      <div class="arr"><svg><use href="#arrow"/></svg></div>
+      <div class="node" style="--c:#00a09d"><span class="code">RECEIPT</span><i class="fa-solid fa-receipt"></i><h4>รับชำระเงิน</h4><small>ปิดลูกหนี้</small></div>
+    </div>
+    <div class="grid g2">
+      <div class="card" style="--c:#00a09d"><h3><i class="fa-solid fa-wallet"></i>ช่องทางการรับชำระ</h3>
+        <span class="chip"><i class="fa-solid fa-money-bill"></i>เงินสด</span><span class="chip"><i class="fa-solid fa-building-columns"></i>เงินโอน</span><span class="chip"><i class="fa-solid fa-money-check"></i>เช็ครับ</span>
+        <p>รับชำระเพื่อปิดหนี้ลูกค้าได้ครบทุกช่องทาง</p></div>
+      <div class="card" style="--c:#f2a33a"><h3><i class="fa-solid fa-hand-holding-dollar"></i>การรับมัดจำ</h3>
+        <p>อ้างอิงเอกสารรับเงินมัดจำ <b>มากกว่า 1 ใบ</b> ในการขายเดียว</p></div>
+    </div>
+    <div class="callout"><i class="fa-solid fa-link"></i><div><b>จุดเด่น:</b> เอกสารอ้างอิงต่อเนื่อง Quotation → SO → Delivery → Invoice → Receipt ตรวจสอบย้อนกลับได้ทุกขั้น</div></div>
+  </div>
+  <div class="ft"><span><b>ERP</b> Executive Presentation</span><span>5 / 11</span></div>
+</section>
+
+<!-- ============ 6. SALES DETAIL ============ -->
+<section class="slide-page">
+  <div class="hd"><div><div class="tag">1.2 Sales · Key Capabilities</div><h2 contenteditable="true">ความสามารถเด่นของงานขาย</h2><p class="sub">รองรับการขายตั้งแต่ก่อนส่งมอบ จนถึงหลังการขาย</p></div><div class="ico"><i class="fa-solid fa-list-check"></i></div></div>
+  <div class="bd">
+    <div class="grid g3" style="grid-template-rows:1fr 1fr;flex:1;padding-bottom:6px">
+      <div class="card" style="--c:#00807e"><h3><i class="fa-solid fa-file-lines"></i>ใบเสนอราคา → SO</h3><p>บริหารการขายตั้งแต่สร้างใบเสนอราคา ไปจนถึงแปลงเป็นใบสั่งขายได้ในคลิกเดียว</p></div>
+      <div class="card" style="--c:#5b4b8a"><h3><i class="fa-solid fa-truck-fast"></i>ใบส่งสินค้าชั่วคราว / ใบเบิก</h3><p>ตั้งค่าให้ใช้แบบฟอร์มเอกสารอ้างอิงจาก SO เป็นใบส่งสินค้าชั่วคราวได้ ยืดหยุ่นตามหน้างาน</p></div>
+      <div class="card" style="--c:#c77a14"><h3><i class="fa-solid fa-file-invoice-dollar"></i>ใบกำกับภาษี / Invoice</h3><p>ออกใบกำกับภาษีและภาษีขายจากการส่งมอบสินค้า ถูกต้องตามกฎหมาย</p></div>
+      <div class="card" style="--c:#e0566b"><h3><i class="fa-solid fa-rotate-left"></i>รับคืน / ใบลดหนี้</h3><p>รองรับการรับคืนสินค้าจากลูกค้า และออกใบลดหนี้ปรับยอดลูกหนี้</p></div>
+      <div class="card" style="--c:#00a09d"><h3><i class="fa-solid fa-receipt"></i>รับชำระเงิน (Receipt)</h3><p>รับชำระด้วยเงินสด เงินโอน และเช็ครับ เพื่อปิดหนี้ลูกค้า</p></div>
+      <div class="card" style="--c:#f2a33a"><h3><i class="fa-solid fa-hand-holding-dollar"></i>รับมัดจำหลายใบ</h3><p>อ้างอิงเอกสารรับเงินมัดจำได้มากกว่า 1 ใบ ในการขายเดียว</p></div>
+    </div>
+  </div>
+  <div class="ft"><span><b>ERP</b> Executive Presentation</span><span>6 / 11</span></div>
+</section>
+
+<!-- ============ 7. INVENTORY ============ -->
+<section class="slide-page">
+  <div class="hd"><div><div class="tag">1.3 Inventory Management</div><h2 contenteditable="true">การจัดการคลังสินค้าพื้นฐาน</h2><p class="sub">ควบคุมการเคลื่อนไหวสินค้าครบทุกทิศทาง</p></div><div class="ico"><i class="fa-solid fa-warehouse"></i></div></div>
+  <div class="bd">
+    <div class="grid g4" style="margin-top:8px">
+      <div class="node" style="--c:#00a09d;padding:24px 14px"><i class="fa-solid fa-arrow-right-to-bracket" style="font-size:38px"></i><h4 style="font-size:19px">รับสินค้าเข้า</h4><span class="code">INBOUND</span><small>รับสินค้าเข้าคลังจากการซื้อหรือรายการอื่น</small></div>
+      <div class="node" style="--c:#3a7bd5;padding:24px 14px"><i class="fa-solid fa-arrow-right-from-bracket" style="font-size:38px"></i><h4 style="font-size:19px">จ่ายสินค้าออก</h4><span class="code">OUTBOUND</span><small>จ่ายสินค้าออกสำหรับการขายหรือเบิกใช้</small></div>
+      <div class="node" style="--c:#5b4b8a;padding:24px 14px"><i class="fa-solid fa-right-left" style="font-size:38px"></i><h4 style="font-size:19px">โอนย้ายสินค้า</h4><span class="code">INTERNAL TRANSFER</span><small>โอนย้ายระหว่างคลัง / ตำแหน่งภายในองค์กร</small></div>
+      <div class="node" style="--c:#f2a33a;padding:24px 14px"><i class="fa-solid fa-clipboard-check" style="font-size:38px"></i><h4 style="font-size:19px">ปรับปรุงสินค้า</h4><span class="code">ADJUSTMENT</span><small>ใบปรับปรุงจากการตรวจนับ (Inventory Adjustment)</small></div>
+    </div>
+    <svg viewBox="0 0 1168 70" style="width:100%;height:70px">
+      <rect x="0" y="12" width="1168" height="46" rx="23" fill="#f1ecf7"/>
+      <g font-family="Prompt" font-size="16" fill="#1b1b3a" text-anchor="middle">
+        <text x="584" y="41" font-weight="500">คลังสินค้า — ยอดคงเหลือแบบ Real-time เชื่อมกับจัดซื้อ ขาย และบัญชีโดยอัตโนมัติ</text>
+      </g>
+    </svg>
+    <div class="callout"><i class="fa-solid fa-circle-check"></i><div><b>ผลลัพธ์:</b> ตรวจนับแล้วปรับยอดผ่านเอกสารที่ตรวจสอบได้ สต็อกในระบบตรงกับของจริง</div></div>
+  </div>
+  <div class="ft"><span><b>ERP</b> Executive Presentation</span><span>7 / 11</span></div>
+</section>
+
+<!-- ============ 8. BUNDLING ============ -->
+<section class="slide-page">
+  <div class="hd"><div><div class="tag">1.3 Inventory · Product Bundling</div><h2 contenteditable="true">สินค้าชุด 1 Code ผูกกับสินค้าย่อยหลาย Code (BOM)</h2><p class="sub">ขายเป็นชุด ตัดสต็อกเป็นรายตัว และดูสถานะการจองเจาะลึกได้</p></div><div class="ico"><i class="fa-solid fa-boxes-stacked"></i></div></div>
+  <div class="bd">
+    <div class="bundle" style="margin-top:6px">
+      <div class="parent"><i class="fa-solid fa-gift"></i><h4>สินค้าชุด</h4><small>1 Product Code</small></div>
+      <svg class="fan" viewBox="0 0 90 190" fill="none" stroke="#6b6b85" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 95H30M30 95C55 95 45 25 78 25M30 95C55 95 45 95 78 95M30 95C55 95 45 165 78 165"/>
+        <path d="M70 17l8 8-8 8M70 87l8 8-8 8M70 157l8 8-8 8"/>
+      </svg>
+      <div class="kids">
+        <div class="kid"><span><i class="fa-solid fa-box" style="color:#00a09d;margin-right:8px"></i>สินค้าย่อย Code A</span><b>x 1</b></div>
+        <div class="kid"><span><i class="fa-solid fa-box" style="color:#00a09d;margin-right:8px"></i>สินค้าย่อย Code B</span><b>x 2</b></div>
+        <div class="kid"><span><i class="fa-solid fa-box" style="color:#00a09d;margin-right:8px"></i>สินค้าย่อย Code C</span><b>x 1</b></div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="card" style="--c:#714b67"><h3><i class="fa-solid fa-cubes"></i>ระบบสินค้าชุด (Product Bundling)</h3><p>สร้างรหัสสินค้า 1 Code ที่ผูกกับสินค้าประกอบย่อยหลาย Code ตามโครงสร้าง BOM</p></div>
+      <div class="card" style="--c:#3a7bd5"><h3><i class="fa-solid fa-magnifying-glass-chart"></i>รายงานค้างจองสินค้าชุด</h3><p>เจาะลึกดูสถานะการจองของ<b>สินค้าย่อยแต่ละตัว</b> เห็นทันทีว่าชิ้นไหนทำให้ชุดไม่พร้อมส่ง</p></div>
+    </div>
+  </div>
+  <div class="ft"><span><b>ERP</b> Executive Presentation</span><span>8 / 11</span></div>
+</section>
+
+<!-- ============ 9. ACCOUNTING ============ -->
+<section class="slide-page">
+  <div class="hd"><div><div class="tag">1.4 Accounting &amp; Financials</div><h2 contenteditable="true">ระบบบัญชีและการเงินที่เชื่อมทุกรายการอัตโนมัติ</h2><p class="sub">จากเอกสารธุรกิจ สู่รายการบัญชี และงบการเงิน</p></div><div class="ico"><i class="fa-solid fa-scale-balanced"></i></div></div>
+  <div class="bd">
+    <div class="grid g2" style="grid-template-rows:1fr 1fr;flex:1">
+      <div class="card" style="--c:#714b67"><h3><i class="fa-solid fa-sitemap"></i>โครงสร้างบัญชี</h3><p>กำหนดผังบัญชี (Chart of Accounts) และสมุดรายวัน (Journals) แบบมาตรฐาน พร้อมใช้งาน</p></div>
+      <div class="card" style="--c:#3a7bd5"><h3><i class="fa-solid fa-building-columns"></i>กระทบยอดธนาคาร</h3><p>ระบบกระทบยอดบัญชีเงินฝากธนาคาร (Bank Reconciliation) ตรวจสอบยอดให้ตรงกับ Statement</p></div>
+      <div class="card" style="--c:#f2a33a"><h3><i class="fa-solid fa-coins"></i>Multi-Currency</h3><p>คำนวณและแปลงค่าเงินต่างประเทศสำหรับซื้อ-ขายระหว่างประเทศ พร้อมบันทึก<b>กำไร/ขาดทุนจากอัตราแลกเปลี่ยน</b></p></div>
+      <div class="card" style="--c:#00a09d"><h3><i class="fa-solid fa-file-contract"></i>รายงานงบการเงิน</h3>
+        <span class="chip">งบทดลอง</span><span class="chip">งบกำไรขาดทุน</span><span class="chip">งบดุล</span><span class="chip">รายงานภาษี</span><span class="chip">สมุดบัญชีแยกประเภท (GL)</span></div>
+    </div>
+  </div>
+  <div class="ft"><span><b>ERP</b> Executive Presentation</span><span>9 / 11</span></div>
+</section>
+
+<!-- ============ 10. REPORTS ============ -->
+<section class="slide-page">
+  <div class="hd"><div><div class="tag">1.5 Reports &amp; Document Attachments</div><h2 contenteditable="true">รายงานเชิงลึกและการแนบเอกสาร</h2><p class="sub">ข้อมูลพร้อมตัดสินใจ และเอกสารอ้างอิงครบในที่เดียว</p></div><div class="ico"><i class="fa-solid fa-chart-line"></i></div></div>
+  <div class="bd">
+    <table class="t">
+      <tr><th style="width:36%">รายงานเชิงวิเคราะห์</th><th>ใช้ตอบคำถามผู้บริหาร</th></tr>
+      <tr><td><i class="fa-solid fa-inbox" style="color:#714b67;width:24px"></i>รายงานค้างรับ (PO)</td><td>สินค้าที่สั่งแล้วแต่ยังไม่ได้รับ</td></tr>
+      <tr><td><i class="fa-solid fa-truck" style="color:#00807e;width:24px"></i>รายงานค้างส่ง (SO)</td><td>ออเดอร์ที่ยังส่งมอบไม่ครบ</td></tr>
+      <tr><td><i class="fa-solid fa-cart-shopping" style="color:#3a7bd5;width:24px"></i>รายงานซื้อ</td><td>ภาพรวมการจัดซื้อ</td></tr>
+      <tr><td><i class="fa-solid fa-sack-dollar" style="color:#c77a14;width:24px"></i>รายงานขาย</td><td>ภาพรวมยอดขาย</td></tr>
+      <tr><td><i class="fa-solid fa-arrows-rotate" style="color:#e0566b;width:24px"></i>รายงานสินค้าเคลื่อนไหว (Stock Movement)</td><td>ประวัติการเคลื่อนไหวของสินค้าทุกรายการ</td></tr>
+    </table>
+    <div class="card" style="--c:#e0566b"><h3><i class="fa-solid fa-paperclip"></i>การแนบเอกสาร (Attachments)</h3>
+      <p>อัปโหลดและแนบเอกสารอ้างอิงเพิ่มเติม เช่น PDF และรูปภาพ ได้ในทุกเอกสาร เพื่อความสะดวกในการสืบค้น</p>
+      <span class="chip"><i class="fa-solid fa-file-pen"></i>PR</span><span class="chip"><i class="fa-solid fa-file-invoice"></i>PO</span><span class="chip"><i class="fa-solid fa-file-signature"></i>SO</span><span class="chip"><i class="fa-solid fa-file-invoice-dollar"></i>Invoice</span>
+      <span class="chip"><i class="fa-solid fa-file-pdf"></i>PDF</span><span class="chip"><i class="fa-solid fa-image"></i>รูปภาพ</span></div>
+  </div>
+  <div class="ft"><span><b>ERP</b> Executive Presentation</span><span>10 / 11</span></div>
+</section>
+
+<!-- ============ 11. SUMMARY ============ -->
+<section class="slide-page dark">
+  <div class="hd" style="padding-top:44px"><div><div class="tag" style="color:#9fe6e4">Summary</div><h2 style="color:#fff" contenteditable="true">ภาพรวมการทำงานต่อเนื่องทั้งองค์กร</h2><p class="sub" style="color:rgba(255,255,255,.7)">หนึ่งระบบ หนึ่งชุดข้อมูล จากหน้างานถึงงบการเงิน</p></div></div>
+  <div class="bd" style="justify-content:center;gap:30px">
+    <svg viewBox="0 0 1168 220" style="width:100%;height:220px" font-family="Prompt">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#9fe6e4" stroke-width="2" stroke-linecap="round"/></marker></defs>
+      <g fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.35)">
+        <rect x="0" y="20" width="200" height="70" rx="14"/><rect x="0" y="130" width="200" height="70" rx="14"/>
+        <rect x="320" y="75" width="220" height="70" rx="14"/>
+        <rect x="660" y="75" width="220" height="70" rx="14"/>
+        <rect x="968" y="75" width="200" height="70" rx="14"/>
+      </g>
+      <g fill="none" stroke="#9fe6e4" stroke-width="2.4" marker-end="url(#ah)">
+        <path d="M200 55C260 55 260 110 316 110"/><path d="M200 165C260 165 260 110 316 110"/>
+        <path d="M540 110H656"/><path d="M880 110H964"/>
+      </g>
+      <g fill="#fff" text-anchor="middle" font-size="19" font-weight="500">
+        <text x="100" y="62">จัดซื้อ PR→PO→จ่าย</text><text x="100" y="172">ขาย QT→SO→รับเงิน</text>
+        <text x="430" y="116">คลังสินค้า / BOM</text><text x="770" y="116">บัญชี / Multi-Currency</text><text x="1068" y="116">งบการเงิน &amp; รายงาน</text>
+      </g>
+    </svg>
+    <div class="grid g3">
+      <div style="background:rgba(255,255,255,.1);border-radius:14px;padding:16px 20px"><i class="fa-solid fa-link" style="color:#9fe6e4;font-size:22px"></i><h4 style="margin:6px 0 2px;font-size:18px">เอกสารเชื่อมต่อ</h4><p style="font-size:14px;font-weight:300;opacity:.85">ลดการคีย์ซ้ำ ตรวจสอบย้อนกลับได้</p></div>
+      <div style="background:rgba(255,255,255,.1);border-radius:14px;padding:16px 20px"><i class="fa-solid fa-gears" style="color:#9fe6e4;font-size:22px"></i><h4 style="margin:6px 0 2px;font-size:18px">ตั้งหนี้ / บันทึกบัญชีอัตโนมัติ</h4><p style="font-size:14px;font-weight:300;opacity:.85">จากการรับสินค้าและการส่งมอบ</p></div>
+      <div style="background:rgba(255,255,255,.1);border-radius:14px;padding:16px 20px"><i class="fa-solid fa-chart-pie" style="color:#9fe6e4;font-size:22px"></i><h4 style="margin:6px 0 2px;font-size:18px">ข้อมูลพร้อมตัดสินใจ</h4><p style="font-size:14px;font-weight:300;opacity:.85">รายงานเชิงลึกและงบการเงินครบถ้วน</p></div>
+    </div>
+  </div>
+  <div class="ft"><span>Thank you</span><span>11 / 11</span></div>
+</section>
+
+</body>
+</html>

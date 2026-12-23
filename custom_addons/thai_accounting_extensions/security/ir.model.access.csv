@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_billing_note_user,account.billing.note.user,model_account_billing_note,account.group_account_user,1,1,1,0
+access_billing_note_manager,account.billing.note.manager,model_account_billing_note,account.group_account_manager,1,1,1,1
+access_cheque_user,account.cheque.user,model_account_cheque,account.group_account_user,1,1,1,0
+access_cheque_manager,account.cheque.manager,model_account_cheque,account.group_account_manager,1,1,1,1

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- แปลป้ายชื่อฟิลด์หน้า "สินทรัพย์" (account_asset_management) เป็นไทย
+         เนื่องจากไฟล์แปลภาษาไทยของโมดูลนี้ (i18n/th.po) ยังไม่มีคำแปล
+         (msgstr ว่างเปล่าทุกช่อง) จึงต้องเขียนทับป้ายชื่อผ่าน xpath แทน -->
+    <record id="account_asset_view_form_th_labels" model="ir.ui.view">
+        <field name="name">account.asset.form.th.labels</field>
+        <field name="model">account.asset</field>
+        <field name="inherit_id" ref="account_asset_management.account_asset_view_form"/>
+        <field name="arch" type="xml">
+            <button name="validate" position="attributes">
+                <attribute name="string">ยืนยันสินทรัพย์</attribute>
+            </button>
+            <button name="set_to_draft" position="attributes">
+                <attribute name="string">ตั้งเป็นร่าง</attribute>
+            </button>
+            <button name="remove" position="attributes">
+                <attribute name="string">ปลดระวางสินทรัพย์</attribute>
+            </button>
+            <button name="open_entries" position="attributes">
+                <attribute name="string">รายการบันทึกบัญชี</attribute>
+            </button>
+
+            <xpath expr="//label[@for='name']" position="attributes">
+                <attribute name="string">ชื่อสินทรัพย์</attribute>
+            </xpath>
+
+            <field name="code" position="attributes">
+                <attribute name="string">รหัสอ้างอิง</attribute>
+            </field>
+            <field name="depreciation_base" position="attributes">
+                <attribute name="string">ฐานคิดค่าเสื่อม</attribute>
+            </field>
+            <field name="value_depreciated" position="attributes">
+                <attribute name="string">ค่าเสื่อมสะสม</attribute>
+            </field>
+            <field name="value_residual" position="attributes">
+                <attribute name="string">มูลค่าคงเหลือ</attribute>
+            </field>
+
+            <field name="purchase_value" position="attributes">
+                <attribute name="string">มูลค่าซื้อ</attribute>
+            </field>
+            <field name="date_start" position="attributes">
+                <attribute name="string">วันที่เริ่มใช้สินทรัพย์</attribute>
+            </field>
+            <field name="salvage_value" position="attributes">
+                <attribute name="string">มูลค่าซาก</attribute>
+            </field>
+            <field name="date_remove" position="attributes">
+                <attribute name="string">วันที่ปลดระวาง</attribute>
+            </field>
+
+            <field name="profile_id" position="attributes">
+                <attribute name="string">โปรไฟล์สินทรัพย์ (หมวดหมู่)</attribute>
+            </field>
+            <field name="group_ids" position="attributes">
+                <attribute name="string">กลุ่มสินทรัพย์</attribute>
+            </field>
+            <field name="partner_id" position="attributes">
+                <attribute name="string">คู่ค้า</attribute>
+            </field>
+            <field name="analytic_distribution" position="attributes">
+                <attribute name="string">การกระจายเชิงวิเคราะห์</attribute>
+            </field>
+
+            <field name="method_time" position="attributes">
+                <attribute name="string">วิธีกำหนดระยะเวลา</attribute>
+            </field>
+            <field name="method_number" position="attributes">
+                <attribute name="string">จำนวนงวด</attribute>
+            </field>
+            <field name="method_period" position="attributes">
+                <attribute name="string">ระยะเวลาต่องวด (เดือน)</attribute>
+            </field>
+            <field name="method_end" position="attributes">
+                <attribute name="string">วันที่สิ้นสุด</attribute>
+            </field>
+            <field name="days_calc" position="attributes">
+                <attribute name="string">คำนวณเป็นรายวัน</attribute>
+            </field>
+            <field name="use_leap_years" position="attributes">
+                <attribute name="string">นับปีอธิกสุรทิน</attribute>
+            </field>
+
+            <field name="method" position="attributes">
+                <attribute name="string">วิธีการคำนวณ</attribute>
+            </field>
+            <field name="method_progress_factor" position="attributes">
+                <attribute name="string">อัตราลดถอย (%)</attribute>
+            </field>
+            <field name="prorata" position="attributes">
+                <attribute name="string">คิดตามสัดส่วนวัน (Prorata)</attribute>
+            </field>
+            <field name="carry_forward_missed_depreciations" position="attributes">
+                <attribute name="string">ยกยอดค่าเสื่อมที่พลาดไปงวดถัดไป</attribute>
+            </field>
+
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_form_inherit_installment" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.installment</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="แผนแบ่งงวดการชำระเงิน" name="installment_plan">
+                    <div class="oe_button_box" style="margin-bottom: 8px;">
+                        <button name="%(action_sale_installment_generate_wizard)d"
+                                type="action" string="สร้างแผนงวดอัตโนมัติ"
+                                class="btn-secondary"
+                                context="{'default_order_id': id}"
+                                invisible="state != 'sale'"/>
+                    </div>
+                    <field name="installment_line_ids" invisible="state != 'sale'">
+                        <tree editable="bottom" decoration-muted="state == 'invoiced'">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="percent" sum="รวม %"/>
+                            <field name="amount" sum="รวมยอดเงิน"/>
+                            <field name="date_due"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'invoiced'"
+                                   decoration-warning="state == 'draft'"/>
+                            <field name="invoice_id" column_invisible="1"/>
+                            <button name="action_create_invoice" type="object"
+                                    string="ออกใบแจ้งหนี้งวดนี้" class="btn-link"
+                                    invisible="state == 'invoiced'"/>
+                            <button name="action_view_invoice" type="object"
+                                    string="ดูใบแจ้งหนี้" class="btn-link"
+                                    invisible="state != 'invoiced'"/>
+                        </tree>
+                    </field>
+                    <div class="text-muted" invisible="state != 'sale'">
+                        รวมทุกงวด: <field name="installment_percent_total" readonly="1" class="oe_inline"/> %
+                        ของยอดรวม (ควรตั้งให้ครบ 100%)
+                    </div>
+                    <p class="text-muted" invisible="state == 'sale'">
+                        ต้องยืนยันใบสั่งขายก่อน จึงจะตั้งแผนแบ่งงวดได้
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

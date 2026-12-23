@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_tax_form_inherit_wht" model="ir.ui.view">
+        <field name="name">account.tax.form.inherit.wht</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form"/>
+        <field name="arch" type="xml">
+            <field name="amount" position="after">
+                <field name="wht_payable_account_id"
+                       options="{'no_create': True}"
+                       placeholder="ตั้งค่าเฉพาะภาษีที่ใช้เป็นอัตราหัก ณ ที่จ่าย"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

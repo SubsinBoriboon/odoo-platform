@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_account_deferral" model="ir.sequence">
+        <field name="name">Deferral</field>
+        <field name="code">account.deferral</field>
+        <field name="prefix">DEF/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="cron_post_due_deferrals" model="ir.cron">
+        <field name="name">ผ่านรายการทยอยรับรู้ที่ถึงกำหนด (Deferred)</field>
+        <field name="model_id" ref="model_account_deferral"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_post_due()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+    </record>
+</odoo>
